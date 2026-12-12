@@ -65,6 +65,7 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang|Clang")
         "-Wno-float-equal"
         "-Wno-lifetime-safety-cross-tu-suggestions"
         "-Wno-lifetime-safety-experimental-field-origin-escape"
+        "-Wno-lifetime-safety-experimental-invalidation"
         "-Wno-lifetime-safety-intra-tu-suggestions"
         "-Wno-padded"
         "-Wno-unsafe-buffer-usage"
