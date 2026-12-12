@@ -17,7 +17,7 @@ template <typename BidirIt, typename OutputIt>
 constexpr auto reverse_copy(BidirIt first, BidirIt last, OutputIt destination) -> OutputIt
 {
     for (; first != last; ++destination) {
-        *(destination) = *(--last);
+        *destination = *(--last);
     }
     return destination;
 }

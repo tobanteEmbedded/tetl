@@ -102,7 +102,7 @@ struct pair {
 
     template <typename U1, typename U2>
     constexpr auto operator=(pair<U1, U2> const& p) -> pair&
-        requires((is_assignable_v<first_type&, U1 const&> and is_assignable_v<second_type&, U2 const&>))
+        requires(is_assignable_v<first_type&, U1 const&> and is_assignable_v<second_type&, U2 const&>)
     {
         first  = p.first;
         second = p.second;
