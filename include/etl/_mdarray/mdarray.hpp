@@ -93,7 +93,7 @@ public:
     explicit constexpr mdarray(mapping_type const& m)
         requires(array_or_constructible_from<Container, size_t>)
         : _map(m)
-        , _ctr([&]() -> container_type {
+        , _ctr([&] -> container_type {
             if constexpr (is_constructible_v<Container, size_t>) {
                 return container_type(static_cast<size_t>(_map.required_span_size()));
             } else {
@@ -115,7 +115,7 @@ public:
     constexpr mdarray(mapping_type const& m, value_type const& val)
         requires(array_or_constructible_from<Container, size_t, value_type>)
         : _map(m)
-        , _ctr([&]() -> container_type {
+        , _ctr([&] -> container_type {
             if constexpr (is_constructible_v<Container, size_t, value_type>) {
                 return container_type(static_cast<size_t>(_map.required_span_size()), val);
             } else {

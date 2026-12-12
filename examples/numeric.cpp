@@ -16,6 +16,7 @@ import etl;
 
 #include <stdio.h>
 
+namespace {
 template <typename T, unsigned Channels, unsigned Frames>
 struct fixed_audio_buffer {
     using value_type         = T;
@@ -84,6 +85,7 @@ private:
 
     etl::array<value_type, static_cast<etl::size_t>(Channels* Frames)> _buffer{};
 };
+} // namespace
 
 auto main() -> int
 {

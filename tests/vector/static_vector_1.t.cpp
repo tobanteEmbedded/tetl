@@ -213,7 +213,7 @@ static constexpr auto test_cx() -> bool
 
     {
         auto vec = etl::static_vector<T, 4>{4};
-        etl::generate(etl::begin(vec), etl::end(vec), [v = T{}]() mutable { return v += T(1); });
+        etl::generate(etl::begin(vec), etl::end(vec), [v = T{}] mutable { return v += T(1); });
 
         CHECK(vec.front() == T(1));
         vec.erase(vec.begin());
@@ -223,7 +223,7 @@ static constexpr auto test_cx() -> bool
     // method
     {
         auto lhs       = etl::static_vector<T, 4>{4};
-        auto generator = [v = T{}]() mutable { return v += T(1); };
+        auto generator = [v = T{}] mutable { return v += T(1); };
 
         etl::generate(etl::begin(lhs), etl::end(lhs), generator);
         auto rhs = lhs;
