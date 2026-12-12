@@ -25,7 +25,7 @@ static constexpr auto test() -> bool
     str = str + L"tes";
     CHECK(str == L"tes");
 
-    str = str + wchar_t('t');
+    str = str + static_cast<wchar_t>('t');
     CHECK(str == L"test");
 
     str = str + String{L"_foo"};
@@ -34,7 +34,7 @@ static constexpr auto test() -> bool
     str = L"__" + str;
     CHECK(str == L"__test_foo");
 
-    str = wchar_t('a') + str;
+    str = static_cast<wchar_t>('a') + str;
     CHECK(str == L"a__test_foo"_sv);
 
     auto view = etl::wstring_view{str};

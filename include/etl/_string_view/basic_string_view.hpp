@@ -208,7 +208,7 @@ struct basic_string_view {
     /// referred to by a basic_string_view.
     [[nodiscard]] constexpr auto max_size() const noexcept -> size_type
     {
-        return size_type(-1);
+        return static_cast<size_type>(-1);
     }
 
     /// Checks if the view has no characters, i.e. whether size() == 0.
@@ -751,7 +751,7 @@ struct basic_string_view {
     /// used either as end of view indicator by the functions that expect a
     /// view index or as the error indicator by the functions that return a
     /// view index.
-    static constexpr size_type npos = size_type(-1);
+    static constexpr size_type npos = static_cast<size_type>(-1);
 
 private:
     [[nodiscard]] constexpr auto unsafe_at(size_type pos) const -> const_reference

@@ -119,7 +119,7 @@ private:
 
 [[nodiscard]] constexpr auto operator-(day const& x, day const& y) noexcept -> days
 {
-    return days(int(unsigned(x)) - int(unsigned(y)));
+    return days(static_cast<int>(unsigned(x)) - static_cast<int>(unsigned(y)));
 }
 
 } // namespace etl::chrono

@@ -590,13 +590,14 @@ public:
         return writablePosition;
     }
 
-    constexpr auto
-    insert(const_iterator position, const_reference x) noexcept(noexcept(insert(position, size_type(1), x))) -> iterator
+    constexpr auto insert(const_iterator position, const_reference x) noexcept(
+        noexcept(insert(position, static_cast<size_type>(1), x))
+    ) -> iterator
         requires(is_copy_constructible_v<T>)
     {
         TETL_PRECONDITION(not full());
         assert_iterator_in_range(position);
-        return insert(position, size_type(1), x);
+        return insert(position, static_cast<size_type>(1), x);
     }
 
     template <typename InputIt>

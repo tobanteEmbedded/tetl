@@ -263,7 +263,8 @@ struct bitset {
     /// \todo Currently truncates the low bits, if the string is large enough.
     template <size_t Capacity, typename CharT = char, typename Traits = char_traits<CharT>>
         requires(Capacity >= Bits)
-    [[nodiscard]] constexpr auto to_string(CharT zero = CharT('0'), CharT one = CharT('1')) const
+    [[nodiscard]] constexpr auto
+    to_string(CharT zero = static_cast<CharT>('0'), CharT one = static_cast<CharT>('1')) const
         -> basic_inplace_string<CharT, Capacity, Traits>
     {
         auto str = basic_inplace_string<CharT, Capacity, Traits>{};

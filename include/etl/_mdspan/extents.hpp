@@ -144,7 +144,7 @@ public:
         if constexpr (rank() != extents<OtherIndexType, OtherExtents...>::rank()) {
             return false;
         } else {
-            for (auto i = rank_type(0); i < rank(); ++i) {
+            for (auto i = static_cast<rank_type>(0); i < rank(); ++i) {
                 if (cmp_not_equal(lhs.extent(i), rhs.extent(i))) {
                     return false;
                 }
@@ -164,8 +164,8 @@ public:
         if constexpr (rank() == 0) {
             return 1;
         } else {
-            auto result = size_t(1);
-            for (auto e = rank_type(0); e < i; ++e) {
+            auto result = static_cast<size_t>(1);
+            for (auto e = static_cast<rank_type>(0); e < i; ++e) {
                 result *= static_cast<size_t>(extent(e));
             }
             return result;
@@ -174,7 +174,7 @@ public:
 
     [[nodiscard]] constexpr auto rev_prod_of_extents(rank_type i) const noexcept -> size_t
     {
-        auto result = size_t(1);
+        auto result = static_cast<size_t>(1);
         for (auto e = i + 1; e < rank(); ++e) {
             result *= static_cast<size_t>(extent(e));
         }
