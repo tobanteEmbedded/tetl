@@ -53,9 +53,9 @@ struct inplace_func_vtable {
         : invoke_ptr{[](storage_ptr_t /*p*/, Args&&... /*args*/) -> R {
             etl::raise<etl::bad_function_call>("empty inplace_func_vtable");
         }}
-        , copy_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void {}}
-        , relocate_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void {}}
-        , destructor_ptr{[](storage_ptr_t /*p*/) -> void {}}
+        , copy_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void { }}
+        , relocate_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void { }}
+        , destructor_ptr{[](storage_ptr_t /*p*/) -> void { }}
     {
     }
 

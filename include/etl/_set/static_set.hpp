@@ -297,7 +297,7 @@ public:
 
     /// \brief Exchanges the contents of the container with those of other.
     constexpr auto swap(static_set& other) noexcept(is_nothrow_swappable_v<key_type>) -> void
-        requires(is_assignable_v<key_type&, key_type &&>)
+        requires(is_assignable_v<key_type&, key_type&&>)
     {
         etl::swap(_storage, other._storage);
     }

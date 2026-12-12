@@ -32,8 +32,7 @@ struct DummyClass {
     float f; // NOLINT
 };
 
-union EmptyUnion {
-};
+union EmptyUnion { };
 
 union DummyUnion {
     int i;   // NOLINT

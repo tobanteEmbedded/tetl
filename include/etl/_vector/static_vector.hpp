@@ -521,7 +521,7 @@ public:
 
     /// \brief Appends value at the end of the vector.
     template <typename U>
-        requires(is_constructible_v<T, U> and is_assignable_v<reference, U &&>)
+        requires(is_constructible_v<T, U> and is_assignable_v<reference, U&&>)
     constexpr auto push_back(U&& value) noexcept(noexcept(emplace_back(etl::forward<U>(value)))) -> void
     {
         TETL_PRECONDITION(not full());
@@ -818,7 +818,7 @@ public:
 
     /// \brief Exchanges the contents of the container with those of other.
     constexpr auto swap(static_vector& other) noexcept(is_nothrow_swappable_v<T>) -> void
-        requires(is_assignable_v<T&, T &&>)
+        requires(is_assignable_v<T&, T&&>)
     {
         static_vector tmp = etl::move(other);
         other             = etl::move(*this);

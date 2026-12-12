@@ -124,12 +124,12 @@ struct optional {
             and not is_same_v<remove_cv_t<U>, bool>
             and not is_constructible_v<T, optional<U>&>
             and not is_constructible_v<T, optional<U> const&>
-            and not is_constructible_v<T, optional<U> &&>
-            and not is_constructible_v<T, optional<U> const &&>
+            and not is_constructible_v<T, optional<U>&&>
+            and not is_constructible_v<T, optional<U> const&&>
             and not is_convertible_v<optional<U>&, T>
             and not is_convertible_v<optional<U> const&, T>
-            and not is_convertible_v<optional<U> &&, T>
-            and not is_convertible_v<optional<U> const &&, T>
+            and not is_convertible_v<optional<U>&&, T>
+            and not is_convertible_v<optional<U> const&&, T>
 
         )
     explicit(not is_convertible_v<U const&, T>) constexpr optional(optional<U> const& other)
@@ -149,16 +149,16 @@ struct optional {
     /// https://en.cppreference.com/w/cpp/utility/optional/optional
     template <typename U>
         requires(
-            is_constructible_v<T, U &&>
+            is_constructible_v<T, U&&>
             and not is_same_v<remove_cv_t<U>, bool>
             and not is_constructible_v<T, optional<U>&>
             and not is_constructible_v<T, optional<U> const&>
-            and not is_constructible_v<T, optional<U> &&>
-            and not is_constructible_v<T, optional<U> const &&>
+            and not is_constructible_v<T, optional<U>&&>
+            and not is_constructible_v<T, optional<U> const&&>
             and not is_convertible_v<optional<U>&, T>
             and not is_convertible_v<optional<U> const&, T>
-            and not is_convertible_v<optional<U> &&, T>
-            and not is_convertible_v<optional<U> const &&, T>
+            and not is_convertible_v<optional<U>&&, T>
+            and not is_convertible_v<optional<U> const&&, T>
         )
     explicit(not is_convertible_v<U&&, T>) constexpr optional(optional<U>&& other)
     {
@@ -184,7 +184,7 @@ struct optional {
     /// https://en.cppreference.com/w/cpp/utility/optional/optional
     template <typename U = T>
         requires(
-            is_constructible_v<T, U &&>
+            is_constructible_v<T, U&&>
             and not is_same_v<remove_cvref_t<U>, in_place_t>
             and not is_same_v<remove_cvref_t<U>, optional>
         )
@@ -236,16 +236,16 @@ struct optional {
             and is_assignable_v<T&, U const&>
             and not is_constructible_v<T, optional<U>&>
             and not is_constructible_v<T, optional<U> const&>
-            and not is_constructible_v<T, optional<U> &&>
-            and not is_constructible_v<T, optional<U> const &&>
+            and not is_constructible_v<T, optional<U>&&>
+            and not is_constructible_v<T, optional<U> const&&>
             and not is_convertible_v<optional<U>&, T>
             and not is_convertible_v<optional<U> const&, T>
-            and not is_convertible_v<optional<U> &&, T>
-            and not is_convertible_v<optional<U> const &&, T>
+            and not is_convertible_v<optional<U>&&, T>
+            and not is_convertible_v<optional<U> const&&, T>
             and not is_assignable_v<T&, optional<U>&>
             and not is_assignable_v<T&, optional<U> const&>
-            and not is_assignable_v<T&, optional<U> &&>
-            and not is_assignable_v<T&, optional<U> const &&>
+            and not is_assignable_v<T&, optional<U>&&>
+            and not is_assignable_v<T&, optional<U> const&&>
         )
     constexpr auto operator=(optional<U> const& other) -> optional&
     {
@@ -265,16 +265,16 @@ struct optional {
             and is_assignable_v<T&, U>
             and not is_constructible_v<T, optional<U>&>
             and not is_constructible_v<T, optional<U> const&>
-            and not is_constructible_v<T, optional<U> &&>
-            and not is_constructible_v<T, optional<U> const &&>
+            and not is_constructible_v<T, optional<U>&&>
+            and not is_constructible_v<T, optional<U> const&&>
             and not is_convertible_v<optional<U>&, T>
             and not is_convertible_v<optional<U> const&, T>
-            and not is_convertible_v<optional<U> &&, T>
-            and not is_convertible_v<optional<U> const &&, T>
+            and not is_convertible_v<optional<U>&&, T>
+            and not is_convertible_v<optional<U> const&&, T>
             and not is_assignable_v<T&, optional<U>&>
             and not is_assignable_v<T&, optional<U> const&>
-            and not is_assignable_v<T&, optional<U> &&>
-            and not is_assignable_v<T&, optional<U> const &&>
+            and not is_assignable_v<T&, optional<U>&&>
+            and not is_assignable_v<T&, optional<U> const&&>
         )
     constexpr auto operator=(optional<U>&& other) -> optional&
     {
