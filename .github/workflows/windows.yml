@@ -16,7 +16,7 @@ jobs:
   build:
     strategy:
       matrix:
-        image: [windows-2022]
+        image: [windows-2025]
         compiler: ["Visual Studio", "ClangCL", "clang"]
         cxx: [23]
       fail-fast: false
