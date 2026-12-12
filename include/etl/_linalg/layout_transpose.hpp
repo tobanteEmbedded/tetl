@@ -45,12 +45,12 @@ struct layout_transpose {
         requires(Extents::rank() == 2)
     struct mapping {
     private:
-        using nested_mapping_t = typename Layout::template mapping<detail::transpose_extents_t<Extents>>;
+        using nested_mapping_t = Layout::template mapping<detail::transpose_extents_t<Extents>>;
         nested_mapping_t _nestedMapping;
 
     public:
         using extents_type = Extents;
-        using size_type    = typename extents_type::size_type;
+        using size_type    = extents_type::size_type;
         using layout_type  = layout_transpose;
 
         constexpr explicit mapping(nested_mapping_t const& map)
@@ -70,8 +70,8 @@ struct layout_transpose {
 
         template <typename IndexType, typename... Indices>
         [[nodiscard]] constexpr auto
-        operator()(Indices... rest, IndexType i, IndexType j) const noexcept(noexcept(_nestedMapping(rest..., j, i))) ->
-            typename Extents::size_type
+        operator()(Indices... rest, IndexType i, IndexType j) const noexcept(noexcept(_nestedMapping(rest..., j, i)))
+            -> Extents::size_type
         {
             return _nestedMapping(rest..., j, i);
         }

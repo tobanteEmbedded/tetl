@@ -32,18 +32,18 @@ public:
     using extents_type      = Extents;
     using layout_type       = LayoutPolicy;
     using container_type    = Container;
-    using mapping_type      = typename layout_type::template mapping<extents_type>;
+    using mapping_type      = layout_type::template mapping<extents_type>;
     using element_type      = ElementType;
     using mdspan_type       = mdspan<element_type, extents_type, layout_type>;
     using const_mdspan_type = mdspan<element_type const, extents_type, layout_type>;
     using value_type        = element_type;
-    using index_type        = typename Extents::index_type;
-    using size_type         = typename Extents::size_type;
-    using rank_type         = typename Extents::rank_type;
+    using index_type        = Extents::index_type;
+    using size_type         = Extents::size_type;
+    using rank_type         = Extents::rank_type;
     using pointer           = decltype(etl::to_address(etl::declval<container_type>().begin()));
-    using reference         = typename container_type::reference;
+    using reference         = container_type::reference;
     using const_pointer     = decltype(etl::to_address(etl::declval<container_type>().cbegin()));
-    using const_reference   = typename container_type::const_reference;
+    using const_reference   = container_type::const_reference;
 
     [[nodiscard]] static constexpr auto rank() noexcept -> rank_type
     {

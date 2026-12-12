@@ -18,7 +18,7 @@ template <size_t I, typename T>
 struct tuple_element;
 
 template <size_t I, typename T>
-using tuple_element_t = typename tuple_element<I, T>::type;
+using tuple_element_t = tuple_element<I, T>::type;
 
 template <size_t I, typename T>
 struct tuple_element<I, T const> {

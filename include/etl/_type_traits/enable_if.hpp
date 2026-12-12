@@ -19,7 +19,7 @@ struct enable_if<true, Type> {
 
 /// \ingroup type_traits
 template <bool B, typename T = void>
-using enable_if_t = typename enable_if<B, T>::type;
+using enable_if_t = enable_if<B, T>::type;
 
 } // namespace etl
 

@@ -22,7 +22,7 @@ template <typename ElementType, typename Extents, typename Layout, typename Acce
             a.accessor(),
         };
     } else {
-        using element_type  = typename accessor_conjugate<Accessor>::element_type;
+        using element_type  = accessor_conjugate<Accessor>::element_type;
         using accessor_type = accessor_conjugate<Accessor>;
 
         return mdspan<element_type, Extents, Layout, accessor_type>{
@@ -37,7 +37,7 @@ template <typename ElementType, typename Extents, typename Layout, typename Acce
 template <typename ElementType, typename Extents, typename Layout, typename NestedAccessor>
 [[nodiscard]] constexpr auto conjugated(mdspan<ElementType, Extents, Layout, accessor_conjugate<NestedAccessor>> a)
 {
-    using element_type  = typename NestedAccessor::element_type;
+    using element_type  = NestedAccessor::element_type;
     using accessor_type = NestedAccessor;
 
     return mdspan<element_type, Extents, Layout, accessor_type>{

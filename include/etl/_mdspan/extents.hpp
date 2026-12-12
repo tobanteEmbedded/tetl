@@ -202,7 +202,7 @@ template <typename... Integrals>
 extents(Integrals...) -> extents<etl::size_t, etl::size_t((Integrals(), etl::dynamic_extent))...>;
 
 template <typename IndexType, etl::size_t Rank>
-using dextents = typename detail::dextents_impl<IndexType, etl::make_index_sequence<Rank>>::type;
+using dextents = detail::dextents_impl<IndexType, etl::make_index_sequence<Rank>>::type;
 
 } // namespace etl
 

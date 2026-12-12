@@ -232,11 +232,7 @@ public:
     }
 
 private:
-    inplace_function(
-        vtable_ptr_t vtable,
-        typename vtable_t::process_ptr_t process,
-        typename vtable_t::storage_ptr_t storage
-    )
+    inplace_function(vtable_ptr_t vtable, vtable_t::process_ptr_t process, vtable_t::storage_ptr_t storage)
         : _vtable{vtable}
     {
         process(etl::addressof(_storage), storage);

@@ -40,14 +40,14 @@ public:
     }
 
     /// Inserts the given value value to the container.
-    constexpr auto operator=(typename Container::value_type const& value) -> front_insert_iterator&
+    constexpr auto operator=(Container::value_type const& value) -> front_insert_iterator&
     {
         _container->push_front(value);
         return *this;
     }
 
     /// Inserts the given value value to the container.
-    constexpr auto operator=(typename Container::value_type&& value) -> front_insert_iterator&
+    constexpr auto operator=(Container::value_type&& value) -> front_insert_iterator&
     {
         _container->push_front(etl::move(value));
         return *this;

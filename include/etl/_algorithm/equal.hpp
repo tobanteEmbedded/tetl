@@ -39,8 +39,8 @@ template <typename InputIt1, typename InputIt2, typename Predicate>
     -> bool
 {
     using Tag       = etl::random_access_iterator_tag;
-    using Category1 = typename etl::iterator_traits<InputIt1>::iterator_category;
-    using Category2 = typename etl::iterator_traits<InputIt2>::iterator_category;
+    using Category1 = etl::iterator_traits<InputIt1>::iterator_category;
+    using Category2 = etl::iterator_traits<InputIt2>::iterator_category;
 
     if constexpr (etl::is_base_of_v<Tag, Category1> and etl::is_base_of_v<Tag, Category2>) {
         if (etl::distance(first1, last1) != etl::distance(first2, last2)) {

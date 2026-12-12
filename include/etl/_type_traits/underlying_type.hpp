@@ -29,7 +29,7 @@ struct underlying_type : detail::underlying_type<T> { };
 
 /// \ingroup type_traits
 template <typename T>
-using underlying_type_t = typename underlying_type<T>::type;
+using underlying_type_t = underlying_type<T>::type;
 
 } // namespace etl
 

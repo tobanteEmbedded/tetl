@@ -17,8 +17,8 @@ namespace etl {
 template <typename Ptr>
 struct pointer_traits {
     using pointer         = Ptr;
-    using element_type    = typename Ptr::element_type;
-    using difference_type = typename Ptr::difference_type;
+    using element_type    = Ptr::element_type;
+    using difference_type = Ptr::difference_type;
 
     /// Constructs a dereferenceable pointer or pointer-like object
     /// ("fancy pointer") to its argument.

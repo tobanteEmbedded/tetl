@@ -59,7 +59,7 @@ struct aligned_storage {
 /// \relates aligned_storage
 /// \ingroup type_traits
 template <size_t Len, size_t Align = alignof(detail::aligned_storage_impl<Len>)>
-using aligned_storage_t = typename aligned_storage<Len, Align>::type;
+using aligned_storage_t = aligned_storage<Len, Align>::type;
 
 } // namespace etl
 

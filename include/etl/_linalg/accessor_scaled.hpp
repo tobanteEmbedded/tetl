@@ -17,7 +17,7 @@ struct accessor_scaled {
     using reference
         = detail::scaled_scalar<ScalingFactor, typename Accessor::reference, typename Accessor::element_type>;
     using element_type     = add_const_t<typename reference::value_type>;
-    using data_handle_type = typename Accessor::data_handle_type;
+    using data_handle_type = Accessor::data_handle_type;
     using offset_policy    = accessor_scaled<ScalingFactor, typename Accessor::offset_policy>;
 
     constexpr accessor_scaled(ScalingFactor const& s, Accessor const& a)
@@ -31,8 +31,7 @@ struct accessor_scaled {
         return reference(_scalingFactor, _nestedAccessor.access(p, i));
     }
 
-    [[nodiscard]] constexpr auto offset(data_handle_type p, size_t i) const noexcept ->
-        typename offset_policy::data_handle_type
+    [[nodiscard]] constexpr auto offset(data_handle_type p, size_t i) const noexcept -> offset_policy::data_handle_type
     {
         return _nestedAccessor.offset(p, i);
     }

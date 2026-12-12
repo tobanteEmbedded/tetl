@@ -63,10 +63,10 @@ struct flat_set {
     using value_compare          = Compare;
     using reference              = value_type&;
     using const_reference        = value_type const&;
-    using size_type              = typename Container::size_type;
-    using difference_type        = typename Container::difference_type;
-    using iterator               = typename Container::iterator;
-    using const_iterator         = typename Container::const_iterator;
+    using size_type              = Container::size_type;
+    using difference_type        = Container::difference_type;
+    using iterator               = Container::iterator;
+    using const_iterator         = Container::const_iterator;
     using reverse_iterator       = etl::reverse_iterator<iterator>;
     using const_reverse_iterator = etl::reverse_iterator<const_iterator>;
     using container_type         = Container;
@@ -471,13 +471,13 @@ private:
 };
 
 template <typename Key, typename Container, typename Compare, typename Pred>
-constexpr auto erase_if(etl::flat_set<Key, Container, Compare>& c, Pred pred) ->
-    typename etl::flat_set<Key, Container, Compare>::size_type
+constexpr auto erase_if(etl::flat_set<Key, Container, Compare>& c, Pred pred)
+    -> etl::flat_set<Key, Container, Compare>::size_type
 {
     auto const it = etl::remove_if(c.begin(), c.end(), pred);
     auto const r  = etl::distance(it, c.end());
     c.erase(it, c.end());
-    return static_cast<typename etl::flat_set<Key, Container, Compare>::size_type>(r);
+    return static_cast<etl::flat_set<Key, Container, Compare>::size_type>(r);
 }
 
 } // namespace etl

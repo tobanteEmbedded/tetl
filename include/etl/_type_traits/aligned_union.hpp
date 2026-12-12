@@ -48,7 +48,7 @@ struct aligned_union {
 /// \relates aligned_union
 /// \ingroup type_traits
 template <size_t Len, typename... Types>
-using aligned_union_t = typename aligned_union<Len, Types...>::type;
+using aligned_union_t = aligned_union<Len, Types...>::type;
 
 } // namespace etl
 

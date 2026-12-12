@@ -32,7 +32,7 @@ struct incrementable_traits<T*> {
 template <typename T>
     requires detail::has_difference_type<T>
 struct incrementable_traits<T> {
-    using difference_type = typename T::difference_type;
+    using difference_type = T::difference_type;
 };
 
 template <typename T>

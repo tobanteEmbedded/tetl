@@ -35,7 +35,7 @@ struct duration {
 
     /// A etl::ratio representing the tick period (i.e. the number of
     /// seconds per tick).
-    using period = typename Period::type;
+    using period = Period::type;
 
     /// Constructs a new duration from one of several optional data
     /// sources. The default constructor is defaulted.
@@ -249,7 +249,7 @@ template <typename Rep1, typename Period1, typename Rep2, typename Period2>
     -> common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>>
 {
     using CD = common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>>;
-    using CR = typename CD::rep;
+    using CR = CD::rep;
     return CD(static_cast<CR>(CD(lhs).count() + CD(rhs).count()));
 }
 
@@ -266,7 +266,7 @@ template <typename Rep1, typename Period1, typename Rep2, typename Period2>
     -> common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>>
 {
     using CD = common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>>;
-    using CR = typename CD::rep;
+    using CR = CD::rep;
     return CD(static_cast<CR>(CD(lhs).count() - CD(rhs).count()));
 }
 
@@ -299,7 +299,7 @@ template <typename Rep1, typename Period1, typename Rep2, typename Period2>
     -> common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>>
 {
     using CD = common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>>;
-    using CR = typename CD::rep;
+    using CR = CD::rep;
     return CD(static_cast<CR>(CD(lhs).count() % CD(rhs).count()));
 }
 
@@ -308,7 +308,7 @@ template <typename Rep1, typename Period1, typename Rep2, typename Period2>
 template <typename Rep1, typename Period1, typename Rep2, typename Period2>
 [[nodiscard]] constexpr auto operator==(duration<Rep1, Period1> const& lhs, duration<Rep2, Period2> const& rhs) -> bool
 {
-    using common_t = typename etl::common_type<duration<Rep1, Period1>, duration<Rep2, Period2>>::type;
+    using common_t = etl::common_type<duration<Rep1, Period1>, duration<Rep2, Period2>>::type;
     return common_t(lhs).count() == common_t(rhs).count();
 }
 
@@ -325,7 +325,7 @@ template <typename Rep1, typename Period1, typename Rep2, typename Period2>
 template <typename Rep1, typename Period1, typename Rep2, typename Period2>
 [[nodiscard]] constexpr auto operator<(duration<Rep1, Period1> const& lhs, duration<Rep2, Period2> const& rhs) -> bool
 {
-    using common_t = typename etl::common_type<duration<Rep1, Period1>, duration<Rep2, Period2>>::type;
+    using common_t = etl::common_type<duration<Rep1, Period1>, duration<Rep2, Period2>>::type;
     return common_t(lhs).count() < common_t(rhs).count();
 }
 

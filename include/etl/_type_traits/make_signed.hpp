@@ -80,7 +80,7 @@ template <typename Type>
 struct make_signed : etl::detail::make_signed<Type> { };
 
 template <typename T>
-using make_signed_t = typename make_signed<T>::type;
+using make_signed_t = make_signed<T>::type;
 
 } // namespace etl
 

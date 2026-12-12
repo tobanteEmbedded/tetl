@@ -21,7 +21,7 @@ floor(duration<Rep, Period> const& d) noexcept(is_arithmetic_v<Rep> and is_arith
 {
     auto const t{duration_cast<To>(d)};
     if (t > d) {
-        return To(t.count() - static_cast<typename To::rep>(1));
+        return To(t.count() - static_cast<To::rep>(1));
     }
     return t;
 }

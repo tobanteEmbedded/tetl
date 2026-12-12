@@ -15,19 +15,19 @@ namespace detail {
 
 template <typename T>
 struct iter_value {
-    using type = typename etl::indirectly_readable_traits<etl::remove_cvref_t<T>>::value_type;
+    using type = etl::indirectly_readable_traits<etl::remove_cvref_t<T>>::value_type;
 };
 
 template <typename T>
     requires(is_specialized_v<etl::iterator_traits, etl::remove_cvref_t<T>>)
 struct iter_value<T> {
-    using type = typename etl::iterator_traits<etl::remove_cvref_t<T>>::value_type;
+    using type = etl::iterator_traits<etl::remove_cvref_t<T>>::value_type;
 };
 
 } // namespace detail
 
 template <typename T>
-using iter_value_t = typename detail::iter_value<T>::type;
+using iter_value_t = detail::iter_value<T>::type;
 
 } // namespace etl
 

@@ -34,7 +34,7 @@ struct copy_cv<From const volatile, T0> {
 /// \ingroup type_traits
 /// \relates copy_cv
 template <typename From, typename To>
-using copy_cv_t = typename copy_cv<From, To>::type;
+using copy_cv_t = copy_cv<From, To>::type;
 
 } // namespace etl
 

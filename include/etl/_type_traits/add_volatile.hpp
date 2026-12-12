@@ -20,7 +20,7 @@ struct add_volatile {
 /// \relates add_volatile
 /// \ingroup type_traits
 template <typename T>
-using add_volatile_t = typename add_volatile<T>::type;
+using add_volatile_t = add_volatile<T>::type;
 
 } // namespace etl
 

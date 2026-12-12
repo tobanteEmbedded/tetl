@@ -22,11 +22,11 @@ struct at<0, list<Head, Tail...>> {
 
 template <etl::size_t I, typename Head, typename... Tail>
 struct at<I, list<Head, Tail...>> {
-    using type = typename at<I - 1, list<Tail...>>::type;
+    using type = at<I - 1, list<Tail...>>::type;
 };
 
 template <etl::size_t I, typename List>
-using at_t = typename at<I, List>::type;
+using at_t = at<I, List>::type;
 
 /// @}
 

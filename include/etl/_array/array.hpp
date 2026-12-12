@@ -56,8 +56,8 @@ struct array {
     using const_reference        = Type const&;
     using iterator               = Type*;
     using const_iterator         = Type const*;
-    using reverse_iterator       = typename etl::reverse_iterator<iterator>;
-    using const_reverse_iterator = typename etl::reverse_iterator<const_iterator>;
+    using reverse_iterator       = etl::reverse_iterator<iterator>;
+    using const_reverse_iterator = etl::reverse_iterator<const_iterator>;
 
     /// Accesses the specified item with range checking.
     [[nodiscard]] constexpr auto operator[](size_type const pos) noexcept -> reference

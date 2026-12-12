@@ -20,7 +20,7 @@ struct add_cv {
 /// \relates add_cv
 /// \ingroup type_traits
 template <typename T>
-using add_cv_t = typename add_cv<T>::type;
+using add_cv_t = add_cv<T>::type;
 
 } // namespace etl
 

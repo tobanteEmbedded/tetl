@@ -56,7 +56,7 @@ struct common_comparison_category
 /// \relates common_comparison_category
 /// \ingroup compare
 template <typename... Ts>
-using common_comparison_category_t = typename common_comparison_category<Ts...>::type;
+using common_comparison_category_t = common_comparison_category<Ts...>::type;
 
 } // namespace etl
 

@@ -29,7 +29,7 @@ struct duration_cast_impl {
         duration<Rep, Period> const& duration
     ) noexcept(is_arithmetic_v<Rep> and is_arithmetic_v<typename ToDuration::rep>) -> ToDuration
     {
-        using to_rep = typename ToDuration::rep;
+        using to_rep = ToDuration::rep;
         return ToDuration(
             static_cast<to_rep>(static_cast<CR>(duration.count()) * static_cast<CR>(CF::num) / static_cast<CR>(CF::den))
         );
@@ -43,7 +43,7 @@ struct duration_cast_impl<ToDuration, CF, CR, true, false> {
         duration<Rep, Period> const& duration
     ) noexcept(is_arithmetic_v<Rep> and is_arithmetic_v<typename ToDuration::rep>) -> ToDuration
     {
-        using to_rep = typename ToDuration::rep;
+        using to_rep = ToDuration::rep;
         return ToDuration(static_cast<to_rep>(static_cast<CR>(duration.count()) / static_cast<CR>(CF::den)));
     }
 };
@@ -55,7 +55,7 @@ struct duration_cast_impl<ToDuration, CF, CR, false, true> {
         duration<Rep, Period> const& duration
     ) noexcept(is_arithmetic_v<Rep> and is_arithmetic_v<typename ToDuration::rep>) -> ToDuration
     {
-        using to_rep = typename ToDuration::rep;
+        using to_rep = ToDuration::rep;
         return ToDuration(static_cast<to_rep>(static_cast<CR>(duration.count()) * static_cast<CR>(CF::num)));
     }
 };
@@ -67,7 +67,7 @@ struct duration_cast_impl<ToDuration, CF, CR, true, true> {
         duration<Rep, Period> const& duration
     ) noexcept(is_arithmetic_v<Rep> and is_arithmetic_v<typename ToDuration::rep>) -> ToDuration
     {
-        using to_rep = typename ToDuration::rep;
+        using to_rep = ToDuration::rep;
         return ToDuration(static_cast<to_rep>(duration.count()));
     }
 };

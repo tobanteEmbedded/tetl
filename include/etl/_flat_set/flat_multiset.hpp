@@ -22,10 +22,10 @@ struct flat_multiset {
     using value_compare          = Compare;
     using reference              = value_type&;
     using const_reference        = value_type const&;
-    using size_type              = typename KeyContainer::size_type;
-    using difference_type        = typename KeyContainer::difference_type;
-    using iterator               = typename KeyContainer::iterator;
-    using const_iterator         = typename KeyContainer::const_iterator;
+    using size_type              = KeyContainer::size_type;
+    using difference_type        = KeyContainer::difference_type;
+    using iterator               = KeyContainer::iterator;
+    using const_iterator         = KeyContainer::const_iterator;
     using reverse_iterator       = etl::reverse_iterator<iterator>;
     using const_reverse_iterator = etl::reverse_iterator<const_iterator>;
     using container_type         = KeyContainer;

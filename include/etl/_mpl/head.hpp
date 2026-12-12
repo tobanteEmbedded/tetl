@@ -20,7 +20,7 @@ struct head<list<Head, Tail...>> {
 };
 
 template <typename List>
-using head_t = typename head<List>::type;
+using head_t = head<List>::type;
 
 /// @}
 

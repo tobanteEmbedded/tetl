@@ -42,14 +42,14 @@ struct mdspan {
     using extents_type     = Extents;
     using layout_type      = LayoutPolicy;
     using accessor_type    = AccessorPolicy;
-    using mapping_type     = typename layout_type::template mapping<extents_type>;
+    using mapping_type     = layout_type::template mapping<extents_type>;
     using element_type     = ElementType;
     using value_type       = remove_cv_t<element_type>;
-    using index_type       = typename extents_type::index_type;
-    using size_type        = typename extents_type::size_type;
-    using rank_type        = typename extents_type::rank_type;
-    using data_handle_type = typename accessor_type::data_handle_type;
-    using reference        = typename accessor_type::reference;
+    using index_type       = extents_type::index_type;
+    using size_type        = extents_type::size_type;
+    using rank_type        = extents_type::rank_type;
+    using data_handle_type = accessor_type::data_handle_type;
+    using reference        = accessor_type::reference;
 
     [[nodiscard]] static constexpr auto rank() noexcept -> rank_type
     {

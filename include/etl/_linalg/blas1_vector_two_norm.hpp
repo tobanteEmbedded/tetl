@@ -27,7 +27,7 @@ constexpr auto vector_two_norm(InVec v, Scalar init) noexcept -> Scalar
 
 /// \ingroup linalg
 template <in_vector InVec>
-constexpr auto vector_two_norm(InVec v) noexcept -> typename InVec::value_type
+constexpr auto vector_two_norm(InVec v) noexcept -> InVec::value_type
 {
     using abs_type   = decltype(detail::abs_if_needed(declval<typename InVec::value_type>()));
     using value_type = decltype(declval<abs_type>() * declval<abs_type>());

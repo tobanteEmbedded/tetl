@@ -410,7 +410,7 @@ private:
 
 public:
     /// The type being used
-    using value_type = typename base_type::value_type;
+    using value_type = base_type::value_type;
     /// The type being used
     using difference_type = ptrdiff_t;
     /// The type being used
@@ -418,13 +418,13 @@ public:
     /// The type being used
     using const_reference = value_type const&;
     /// The type being used
-    using pointer = typename base_type::pointer;
+    using pointer = base_type::pointer;
     /// The type being used
-    using const_pointer = typename base_type::const_pointer;
+    using const_pointer = base_type::const_pointer;
     /// The type being used
-    using iterator = typename base_type::pointer;
+    using iterator = base_type::pointer;
     /// The type being used
-    using const_iterator = typename base_type::const_pointer;
+    using const_iterator = base_type::const_pointer;
     /// The type being used
     using size_type = size_t;
     /// The type being used
@@ -949,16 +949,16 @@ constexpr auto operator>=(static_vector<T, Capacity> const& lhs, static_vector<T
 ///
 /// https://en.cppreference.com/w/cpp/container/vector/erase2
 template <typename T, size_t Capacity, typename Predicate>
-constexpr auto erase_if(static_vector<T, Capacity>& c, Predicate pred) -> typename static_vector<T, Capacity>::size_type
+constexpr auto erase_if(static_vector<T, Capacity>& c, Predicate pred) -> static_vector<T, Capacity>::size_type
 {
     auto* it = remove_if(c.begin(), c.end(), pred);
     auto r   = distance(it, c.end());
     c.erase(it, c.end());
-    return static_cast<typename static_vector<T, Capacity>::size_type>(r);
+    return static_cast<static_vector<T, Capacity>::size_type>(r);
 }
 
 template <typename T, size_t Capacity, typename U>
-constexpr auto erase(static_vector<T, Capacity>& c, U const& value) -> typename static_vector<T, Capacity>::size_type
+constexpr auto erase(static_vector<T, Capacity>& c, U const& value) -> static_vector<T, Capacity>::size_type
 {
     return erase_if(c, [&value](auto const& item) { return item == value; });
 }

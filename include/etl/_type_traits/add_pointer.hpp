@@ -35,7 +35,7 @@ struct add_pointer : decltype(detail::try_add_pointer<T>(0)) { };
 /// \relates add_pointer
 /// \ingroup type_traits
 template <typename T>
-using add_pointer_t = typename add_pointer<T>::type;
+using add_pointer_t = add_pointer<T>::type;
 
 } // namespace etl
 
