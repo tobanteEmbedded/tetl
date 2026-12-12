@@ -237,7 +237,7 @@ static constexpr auto test_cx() -> bool
     // free function
     {
         auto lhs = etl::static_vector<T, 4>{
-            {T(1), T(2), T(3), T(4)}
+            {T(1), T(2), T(3), T(4)},
         };
         auto rhs = lhs;
         CHECK(lhs.size() == 4);
