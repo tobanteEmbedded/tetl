@@ -12,9 +12,7 @@ Checks:
   - -bugprone-invalid-enum-default-initialization
   - -bugprone-macro-parentheses
   - -bugprone-return-const-ref-from-parameter
-  - -bugprone-signed-bitwise
   - -bugprone-signed-char-misuse
-  - -bugprone-std-exception-baseclass
   - -bugprone-unhandled-self-assignment
 
   - -clang-analyzer-cplusplus.PlacementNew
@@ -46,29 +44,23 @@ Checks:
   - -cppcoreguidelines-use-enum-class
 
   - hicpp-*
-  - -hicpp-deprecated-headers
-  - -hicpp-exception-baseclass
   - -hicpp-explicit-conversions
-  - -hicpp-function-size
   - -hicpp-no-array-decay
   - -hicpp-no-assembler
   - -hicpp-noexcept-move
-  - -hicpp-signed-bitwise
 
   - misc-*
   - -misc-const-correctness
   - -misc-include-cleaner
   - -misc-multiple-inheritance
   - -misc-no-recursion
-  - -misc-redundant-expression
   - -misc-unconventional-assign-operator
   - -misc-use-anonymous-namespace
 
   - modernize-*
   - -modernize-avoid-c-style-cast
-  - -modernize-deprecated-headers
-  - -modernize-use-std-bit
   - -modernize-use-ranges
+  - -modernize-use-std-bit
   - -modernize-use-std-numbers
   - -modernize-use-std-print
 
@@ -83,7 +75,6 @@ Checks:
   - -readability-container-contains
   - -readability-container-size-empty
   - -readability-function-cognitive-complexity
-  - -readability-function-size
   - -readability-identifier-length
   - -readability-math-missing-parentheses
   - -readability-qualified-auto
@@ -93,12 +84,16 @@ Checks:
   - -readability-use-concise-preprocessor-directives
 
   - -*-avoid-c-arrays
+  - -*-deprecated-headers
+  - -*-exception-baseclass
   - -*-explicit-constructor
+  - -*-function-size
   - -*-magic-numbers
   - -*-member-init
   - -*-noexcept-destructor
   - -*-noexcept-swap
   - -*-non-private-member-variables-in-classes
+  - -*-signed-bitwise
   - -*-special-member-functions
   - -*-use-equals-default
   - -*-vararg
