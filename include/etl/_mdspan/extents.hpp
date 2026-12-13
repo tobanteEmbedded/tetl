@@ -27,7 +27,7 @@ struct extents {
 
 private:
     static constexpr auto _rank           = sizeof...(Extents);
-    static constexpr auto _rank_dynamic   = ((rank_type(Extents == dynamic_extent)) + ... + 0);
+    static constexpr auto _rank_dynamic   = (static_cast<rank_type>(Extents == dynamic_extent) + ... + 0);
     static constexpr auto _static_extents = array<etl::size_t, sizeof...(Extents)>{Extents...};
 
     [[nodiscard]] static constexpr auto _dynamic_index(rank_type i) noexcept -> rank_type

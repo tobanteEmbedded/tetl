@@ -95,7 +95,7 @@ struct to_integer_result {
 };
 
 template <integral Int, to_integer_options Options = to_integer_options{}>
-[[nodiscard]] constexpr auto to_integer(string_view str, Int base = Int(10)) noexcept -> to_integer_result<Int>
+[[nodiscard]] constexpr auto to_integer(string_view str, Int base = Int{10}) noexcept -> to_integer_result<Int>
 {
     auto const length        = str.size();
     auto const wouldOverflow = detail::overflow_checker<Int, Options.check_overflow>{base};

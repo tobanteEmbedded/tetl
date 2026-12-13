@@ -58,7 +58,6 @@ Checks:
   - -misc-use-anonymous-namespace
 
   - modernize-*
-  - -modernize-avoid-c-style-cast
   - -modernize-use-ranges
   - -modernize-use-std-bit
   - -modernize-use-std-numbers
