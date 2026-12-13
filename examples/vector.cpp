@@ -9,6 +9,7 @@ import etl;
     #include <etl/vector.hpp>
 #endif
 
+namespace {
 struct Person {
     constexpr Person(int a, int e) noexcept
         : age{a}
@@ -21,6 +22,7 @@ struct Person {
     int age{};
     int experience{};
 };
+} // namespace
 
 auto main() -> int
 {

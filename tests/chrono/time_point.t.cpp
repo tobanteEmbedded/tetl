@@ -13,6 +13,7 @@ import etl;
     #include <etl/type_traits.hpp>
 #endif
 
+namespace {
 template <typename T>
 struct NullClock {
     using rep                             = T;
@@ -26,6 +27,7 @@ struct NullClock {
         return time_point{};
     }
 };
+} // namespace
 
 template <typename T>
 static constexpr auto test() -> bool

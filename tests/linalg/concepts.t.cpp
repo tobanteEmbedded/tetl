@@ -13,21 +13,22 @@ import etl;
     #include <etl/mdspan.hpp>
 #endif
 
+namespace {
 namespace ns {
 struct Complex {
     float real;
     float imag;
 };
 
-[[maybe_unused]] static auto real(Complex c) -> float
+[[maybe_unused]] auto real(Complex c) -> float
 {
     return c.real;
 }
-[[maybe_unused]] static auto imag(Complex c) -> float
+[[maybe_unused]] auto imag(Complex c) -> float
 {
     return c.imag;
 }
-[[maybe_unused]] static auto conj(Complex c) -> Complex
+[[maybe_unused]] auto conj(Complex c) -> Complex
 {
     return {
         .real = real(c),
@@ -38,6 +39,7 @@ struct Complex {
 struct String { };
 
 } // namespace ns
+} // namespace
 
 namespace detail = etl::linalg::detail;
 
