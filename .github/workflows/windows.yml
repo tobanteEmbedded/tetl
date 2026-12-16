@@ -73,7 +73,7 @@ jobs:
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
 
       - name: Build -- Debug
-        run: cmake --build build --config Debug --parallel 2
+        run: cmake --build build --config Debug --parallel
 
       - name: Test -- Debug
         if: matrix.compiler != 'Visual Studio'
@@ -85,7 +85,7 @@ jobs:
         run: OpenCppCoverage --export_type cobertura:coverage.xml --cover_children -- ctest -C Debug --output-on-failure --parallel
 
       - name: Build -- Release
-        run: cmake --build build --config Release --parallel 2
+        run: cmake --build build --config Release --parallel
 
       - name: Test -- Release
         run: ctest --test-dir build -C Release --output-on-failure --parallel
