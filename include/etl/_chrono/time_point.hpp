@@ -18,6 +18,7 @@ namespace etl::chrono {
 /// https://en.cppreference.com/w/cpp/named_req/Clock
 ///
 /// \ingroup chrono
+// NOLINTNEXTLINE(readability-redundant-typename)
 template <typename Clock, typename Duration = typename Clock::duration>
 struct time_point {
     /// Clock, the clock on which this time point is measured.
