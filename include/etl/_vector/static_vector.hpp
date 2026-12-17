@@ -141,7 +141,7 @@ protected:
 template <typename T, size_t Capacity>
 struct static_vector_trivial_storage {
     static_assert(etl::is_trivial_v<T>);
-    static_assert(Capacity != size_t{0});
+    static_assert(Capacity != 0zu);
 
     using size_type       = etl::smallest_size_t<Capacity>;
     using value_type      = T;
@@ -249,7 +249,7 @@ private:
 template <typename T, size_t Capacity>
 struct static_vector_non_trivial_storage {
     static_assert(not is_trivial_v<T>);
-    static_assert(Capacity != size_t{0});
+    static_assert(Capacity != 0zu);
 
     using size_type       = etl::smallest_size_t<Capacity>;
     using value_type      = T;

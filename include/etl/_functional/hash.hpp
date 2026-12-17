@@ -170,7 +170,7 @@ template <>
 struct hash<etl::nullptr_t> {
     [[nodiscard]] constexpr auto operator()(nullptr_t /*unused*/) const noexcept -> etl::size_t
     {
-        return static_cast<etl::size_t>(0);
+        return 0zu;
     }
 };
 

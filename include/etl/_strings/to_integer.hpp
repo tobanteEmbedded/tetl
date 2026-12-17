@@ -132,7 +132,7 @@ template <integral Int, to_integer_options Options = to_integer_options{}>
         };
     };
 
-    auto pos = size_t{};
+    auto pos = 0zu;
     if constexpr (Options.skip_whitespace) {
         while (pos != length and etl::isspace(static_cast<int>(str[pos]))) {
             ++pos;

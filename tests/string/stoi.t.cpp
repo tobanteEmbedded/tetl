@@ -15,13 +15,13 @@ template <typename T>
 static constexpr auto test() -> bool
 {
     {
-        auto count = static_cast<etl::size_t>(0);
+        auto count = 0zu;
         CHECK(etl::stoi(T{"0"}, &count, 10) == 0);
         CHECK(count == 1);
     }
 
     {
-        auto count = static_cast<etl::size_t>(0);
+        auto count = 0zu;
         CHECK(etl::stoi(T{" 123 "}, &count, 10) == 123);
         CHECK(count == 4);
     }

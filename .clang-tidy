@@ -80,6 +80,7 @@ Checks:
   - -readability-redundant-casting
   - -readability-redundant-parentheses
   - -readability-suspicious-call-argument
+  - -readability-uppercase-literal-suffix
   - -readability-use-concise-preprocessor-directives
 
   - -*-avoid-c-arrays

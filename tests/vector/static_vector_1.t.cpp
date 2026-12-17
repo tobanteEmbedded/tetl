@@ -145,22 +145,22 @@ static constexpr auto test_cx() -> bool
         CHECK(vec.size() == 0);
 
         // grow
-        vec.resize(etl::size_t{2});
+        vec.resize(2zu);
         CHECK(vec.size() == 2);
         CHECK(etl::all_of(begin(vec), end(vec), [](auto x) { return x == T(); }));
 
         // grow full capacity
-        vec.resize(etl::size_t{4});
+        vec.resize(4zu);
         CHECK(vec.size() == 4);
         CHECK(etl::all_of(begin(vec), end(vec), [](auto x) { return x == T(); }));
 
         // same size
-        vec.resize(etl::size_t{4});
+        vec.resize(4zu);
         CHECK(vec.size() == 4);
         CHECK(etl::all_of(begin(vec), end(vec), [](auto x) { return x == T(); }));
 
         // shrink
-        vec.resize(etl::size_t{2});
+        vec.resize(2zu);
         CHECK(vec.size() == 2);
     }
 

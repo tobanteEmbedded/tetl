@@ -300,7 +300,7 @@ struct array {
     }
 
     /// \internal
-    using array_t = conditional_t<Size == 0, empty_c_array, c_array<Type, Size + size_t{Size == 0}>>;
+    using array_t = conditional_t<Size == 0zu, empty_c_array, c_array<Type, Size + size_t{Size == 0zu}>>;
 
     /// \internal
     TETL_NO_UNIQUE_ADDRESS array_t _internal_array_do_not_use_directly; // NOLINT(readability-identifier-naming)
