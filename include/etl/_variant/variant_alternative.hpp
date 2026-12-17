@@ -19,7 +19,7 @@ struct variant_alternative<Idx, variant<Ts...>> {
 };
 
 template <size_t I, typename T>
-using variant_alternative_t = typename variant_alternative<I, T>::type;
+using variant_alternative_t = variant_alternative<I, T>::type;
 
 template <size_t Idx, typename T>
 struct variant_alternative<Idx, T const> {

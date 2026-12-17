@@ -81,7 +81,7 @@ struct basic_bitset {
     {
         auto const digits = static_cast<size_t>(etl::numeric_limits<unsigned long long>::digits);
         auto const m      = etl::min(digits, size());
-        for (auto i = etl::size_t(0); i < m; ++i) {
+        for (auto i = 0zu; i < m; ++i) {
             unchecked_set(i, etl::test_bit(val, static_cast<unsigned long long>(i)));
         }
     }
@@ -137,7 +137,7 @@ struct basic_bitset {
     /// Returns the number of bits that are set to true.
     [[nodiscard]] constexpr auto count() const noexcept -> etl::size_t
     {
-        return etl::transform_reduce(_words.cbegin(), _words.cend(), etl::size_t(0), etl::plus(), [](auto word) {
+        return etl::transform_reduce(_words.cbegin(), _words.cend(), 0zu, etl::plus(), [](auto word) {
             return static_cast<etl::size_t>(etl::popcount(word));
         });
     }
@@ -278,7 +278,7 @@ private:
 
     [[nodiscard]] static constexpr auto offset_in_word(etl::size_t pos) -> WordType
     {
-        return static_cast<WordType>(pos & (bits_per_word - etl::size_t(1)));
+        return static_cast<WordType>(pos & (bits_per_word - 1zu));
     }
 
     constexpr auto transform_bit(etl::size_t pos, auto op) -> basic_bitset&

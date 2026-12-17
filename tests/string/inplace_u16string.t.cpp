@@ -25,7 +25,7 @@ static constexpr auto test() -> bool
     str = str + u"tes";
     CHECK(str == u"tes");
 
-    str = str + char16_t('t');
+    str = str + static_cast<char16_t>('t');
     CHECK(str == u"test");
 
     str = str + String{u"_foo"};
@@ -34,7 +34,7 @@ static constexpr auto test() -> bool
     str = u"__" + str;
     CHECK(str == u"__test_foo");
 
-    str = char16_t('a') + str;
+    str = static_cast<char16_t>('a') + str;
     CHECK(str == u"a__test_foo"_sv);
 
     auto view = etl::u16string_view{str};

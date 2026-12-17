@@ -109,7 +109,7 @@ static constexpr auto test() -> bool
     // static vector
     {
         auto vec = etl::static_vector<T, 8>{};
-        auto rng = []() { return T{42}; };
+        auto rng = [] { return T{42}; };
         etl::generate_n(etl::back_inserter(vec), 4, rng);
 
         auto sp = etl::span<T>{etl::begin(vec), etl::size(vec)};

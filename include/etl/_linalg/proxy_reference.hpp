@@ -36,7 +36,7 @@ struct proxy_reference : proxy_reference_base {
         requires(is_base_of_v<proxy_reference_base, Rhs>)
     friend constexpr auto operator+(derived_type lhs, Rhs rhs)
     {
-        using rhs_value_type = typename Rhs::value_type;
+        using rhs_value_type = Rhs::value_type;
         return value_type(lhs) + rhs_value_type(rhs);
     }
 
@@ -58,7 +58,7 @@ struct proxy_reference : proxy_reference_base {
         requires(is_base_of_v<proxy_reference_base, Rhs>)
     friend constexpr auto operator-(derived_type lhs, Rhs rhs)
     {
-        using rhs_value_type = typename Rhs::value_type;
+        using rhs_value_type = Rhs::value_type;
         return value_type(lhs) - rhs_value_type(rhs);
     }
 
@@ -80,7 +80,7 @@ struct proxy_reference : proxy_reference_base {
         requires(is_base_of_v<proxy_reference_base, Rhs>)
     friend constexpr auto operator*(derived_type lhs, Rhs rhs)
     {
-        using rhs_value_type = typename Rhs::value_type;
+        using rhs_value_type = Rhs::value_type;
         return value_type(lhs) * rhs_value_type(rhs);
     }
 
@@ -102,7 +102,7 @@ struct proxy_reference : proxy_reference_base {
         requires(is_base_of_v<proxy_reference_base, Rhs>)
     friend constexpr auto operator/(derived_type lhs, Rhs rhs)
     {
-        using rhs_value_type = typename Rhs::value_type;
+        using rhs_value_type = Rhs::value_type;
         return value_type(lhs) / rhs_value_type(rhs);
     }
 

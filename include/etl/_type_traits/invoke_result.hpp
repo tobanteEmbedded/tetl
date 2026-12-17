@@ -74,7 +74,7 @@ struct invoke_result : detail::invoke_result<void, F, ArgTypes...> { };
 /// \relates invoke_result
 /// \ingroup type_traits
 template <typename F, typename... ArgTypes>
-using invoke_result_t = typename invoke_result<F, ArgTypes...>::type;
+using invoke_result_t = invoke_result<F, ArgTypes...>::type;
 
 } // namespace etl
 

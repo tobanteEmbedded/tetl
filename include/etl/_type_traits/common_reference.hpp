@@ -26,7 +26,7 @@ template <typename A, typename B, typename X = remove_reference_t<A>, typename Y
 struct common_ref;
 
 template <typename A, typename B>
-using common_ref_t = typename common_ref<A, B>::type;
+using common_ref_t = common_ref<A, B>::type;
 
 template <typename A, typename B, typename X, typename Y>
     requires requires { typename cond_res<copy_cv_t<X, Y>&, copy_cv_t<Y, X>&>; }
@@ -46,7 +46,7 @@ template <typename... T>
 struct common_reference;
 
 template <typename... T>
-using common_reference_t = typename common_reference<T...>::type;
+using common_reference_t = common_reference<T...>::type;
 
 // if sizeof...(T) is zero
 template <>

@@ -35,7 +35,7 @@ struct smallest_size {
 
 /// \ingroup type_traits
 template <unsigned long long N>
-using smallest_size_t = typename smallest_size<N>::type;
+using smallest_size_t = smallest_size<N>::type;
 
 } // namespace etl
 

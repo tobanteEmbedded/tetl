@@ -13,7 +13,7 @@ template <typename CharT, typename Traits>
     basic_string_view<CharT, Traits> haystack,
     CharT character,
     typename basic_string_view<CharT, Traits>::size_type pos
-) noexcept -> typename basic_string_view<CharT, Traits>::size_type
+) noexcept -> basic_string_view<CharT, Traits>::size_type
 {
     return haystack.rfind(character, pos);
 }
@@ -23,7 +23,7 @@ template <typename CharT, typename Traits>
     basic_string_view<CharT, Traits> haystack,
     basic_string_view<CharT, Traits> needle,
     typename basic_string_view<CharT, Traits>::size_type pos
-) noexcept -> typename basic_string_view<CharT, Traits>::size_type
+) noexcept -> basic_string_view<CharT, Traits>::size_type
 {
     return haystack.rfind(needle, pos);
 }

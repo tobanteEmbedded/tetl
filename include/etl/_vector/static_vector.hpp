@@ -141,7 +141,7 @@ protected:
 template <typename T, size_t Capacity>
 struct static_vector_trivial_storage {
     static_assert(etl::is_trivial_v<T>);
-    static_assert(Capacity != size_t{0});
+    static_assert(Capacity != 0zu);
 
     using size_type       = etl::smallest_size_t<Capacity>;
     using value_type      = T;
@@ -249,7 +249,7 @@ private:
 template <typename T, size_t Capacity>
 struct static_vector_non_trivial_storage {
     static_assert(not is_trivial_v<T>);
-    static_assert(Capacity != size_t{0});
+    static_assert(Capacity != 0zu);
 
     using size_type       = etl::smallest_size_t<Capacity>;
     using value_type      = T;
@@ -410,7 +410,7 @@ private:
 
 public:
     /// The type being used
-    using value_type = typename base_type::value_type;
+    using value_type = base_type::value_type;
     /// The type being used
     using difference_type = ptrdiff_t;
     /// The type being used
@@ -418,13 +418,13 @@ public:
     /// The type being used
     using const_reference = value_type const&;
     /// The type being used
-    using pointer = typename base_type::pointer;
+    using pointer = base_type::pointer;
     /// The type being used
-    using const_pointer = typename base_type::const_pointer;
+    using const_pointer = base_type::const_pointer;
     /// The type being used
-    using iterator = typename base_type::pointer;
+    using iterator = base_type::pointer;
     /// The type being used
-    using const_iterator = typename base_type::const_pointer;
+    using const_iterator = base_type::const_pointer;
     /// The type being used
     using size_type = size_t;
     /// The type being used
@@ -521,7 +521,7 @@ public:
 
     /// \brief Appends value at the end of the vector.
     template <typename U>
-        requires(is_constructible_v<T, U> and is_assignable_v<reference, U &&>)
+        requires(is_constructible_v<T, U> and is_assignable_v<reference, U&&>)
     constexpr auto push_back(U&& value) noexcept(noexcept(emplace_back(etl::forward<U>(value)))) -> void
     {
         TETL_PRECONDITION(not full());
@@ -590,13 +590,14 @@ public:
         return writablePosition;
     }
 
-    constexpr auto
-    insert(const_iterator position, const_reference x) noexcept(noexcept(insert(position, size_type(1), x))) -> iterator
+    constexpr auto insert(const_iterator position, const_reference x) noexcept(
+        noexcept(insert(position, static_cast<size_type>(1), x))
+    ) -> iterator
         requires(is_copy_constructible_v<T>)
     {
         TETL_PRECONDITION(not full());
         assert_iterator_in_range(position);
-        return insert(position, size_type(1), x);
+        return insert(position, static_cast<size_type>(1), x);
     }
 
     template <typename InputIt>
@@ -818,7 +819,7 @@ public:
 
     /// \brief Exchanges the contents of the container with those of other.
     constexpr auto swap(static_vector& other) noexcept(is_nothrow_swappable_v<T>) -> void
-        requires(is_assignable_v<T&, T &&>)
+        requires(is_assignable_v<T&, T&&>)
     {
         static_vector tmp = etl::move(other);
         other             = etl::move(*this);
@@ -949,16 +950,16 @@ constexpr auto operator>=(static_vector<T, Capacity> const& lhs, static_vector<T
 ///
 /// https://en.cppreference.com/w/cpp/container/vector/erase2
 template <typename T, size_t Capacity, typename Predicate>
-constexpr auto erase_if(static_vector<T, Capacity>& c, Predicate pred) -> typename static_vector<T, Capacity>::size_type
+constexpr auto erase_if(static_vector<T, Capacity>& c, Predicate pred) -> static_vector<T, Capacity>::size_type
 {
     auto* it = remove_if(c.begin(), c.end(), pred);
     auto r   = distance(it, c.end());
     c.erase(it, c.end());
-    return static_cast<typename static_vector<T, Capacity>::size_type>(r);
+    return static_cast<static_vector<T, Capacity>::size_type>(r);
 }
 
 template <typename T, size_t Capacity, typename U>
-constexpr auto erase(static_vector<T, Capacity>& c, U const& value) -> typename static_vector<T, Capacity>::size_type
+constexpr auto erase(static_vector<T, Capacity>& c, U const& value) -> static_vector<T, Capacity>::size_type
 {
     return erase_if(c, [&value](auto const& item) { return item == value; });
 }

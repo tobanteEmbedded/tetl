@@ -60,7 +60,7 @@ struct pair {
 
     /// \brief Initializes first with forward<U1>(x) and second with forward<U2>(y).
     template <typename U1 = T1, typename U2 = T2>
-        requires(is_constructible_v<T1, U1 &&> and is_constructible_v<T2, U2 &&>)
+        requires(is_constructible_v<T1, U1&&> and is_constructible_v<T2, U2&&>)
     explicit(not is_convertible_v<U1&&, T1> or not is_convertible_v<U2&&, T2>) constexpr pair(U1&& x, U2&& y)
         : first(etl::forward<U1>(x))
         , second(etl::forward<U2>(y))
@@ -80,7 +80,7 @@ struct pair {
 
     /// \brief Initializes first with forward<U1>(p.first) and second with forward<U2>(p.second).
     template <typename U1, typename U2>
-        requires(is_constructible_v<T1, U1 &&> and is_constructible_v<T2, U2 &&>)
+        requires(is_constructible_v<T1, U1&&> and is_constructible_v<T2, U2&&>)
     explicit(not is_convertible_v<U1&&, T1> or not is_convertible_v<U2&&, T2>) constexpr pair(pair<U1, U2>&& p)
         : first(etl::forward<U1>(p.first))
         , second(etl::forward<U2>(p.second))
@@ -102,7 +102,7 @@ struct pair {
 
     template <typename U1, typename U2>
     constexpr auto operator=(pair<U1, U2> const& p) -> pair&
-        requires((is_assignable_v<first_type&, U1 const&> and is_assignable_v<second_type&, U2 const&>))
+        requires(is_assignable_v<first_type&, U1 const&> and is_assignable_v<second_type&, U2 const&>)
     {
         first  = p.first;
         second = p.second;

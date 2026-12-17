@@ -12,7 +12,7 @@ namespace etl {
 template <typename T>
 void test_implicit_default_constructible(T);
 
-template <typename T, typename = void, typename = typename etl::is_default_constructible<T>::type>
+template <typename T, typename = void, typename = etl::is_default_constructible<T>::type>
 struct is_implicit_default_constructible : false_type { };
 
 template <typename T>

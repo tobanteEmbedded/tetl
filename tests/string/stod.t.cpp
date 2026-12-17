@@ -15,13 +15,13 @@ template <typename Float, typename String>
 static constexpr auto test(auto func) -> bool
 {
     {
-        auto count = etl::size_t(0);
+        auto count = 0zu;
         CHECK(func(String{"0"}, &count) == Float(0));
         CHECK(count == 1);
     }
 
     {
-        auto count = etl::size_t(0);
+        auto count = 0zu;
         CHECK(func(String{" 123.0"}, &count) == Float(123));
         CHECK(count == 6);
     }

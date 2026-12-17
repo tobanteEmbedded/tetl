@@ -75,7 +75,7 @@ template <etl::size_t K, typename Extents, typename... SliceSpecifiers>
 {
     auto sk         = nth_slice_specifier<K>(slices...);
     using Sk        = decltype(sk);
-    using IndexType = typename Extents::index_type;
+    using IndexType = Extents::index_type;
 
     if constexpr (etl::convertible_to<Sk, IndexType>) {
         return static_cast<IndexType>(de_ice(sk)) + IndexType(1);

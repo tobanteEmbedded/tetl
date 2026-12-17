@@ -18,6 +18,7 @@ namespace etl::chrono {
 /// https://en.cppreference.com/w/cpp/named_req/Clock
 ///
 /// \ingroup chrono
+// NOLINTNEXTLINE(readability-redundant-typename)
 template <typename Clock, typename Duration = typename Clock::duration>
 struct time_point {
     /// Clock, the clock on which this time point is measured.
@@ -28,11 +29,11 @@ struct time_point {
 
     /// Rep, an arithmetic type representing the number of ticks of the
     /// duration.
-    using rep = typename duration::rep;
+    using rep = duration::rep;
 
     /// Period, a ratio type representing the tick period of the
     /// duration.
-    using period = typename duration::period;
+    using period = duration::period;
 
     /// Constructs a new time_point from one of several optional data
     /// sources. Default constructor, creates a time_point representing the

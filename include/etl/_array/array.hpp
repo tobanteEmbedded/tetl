@@ -56,8 +56,8 @@ struct array {
     using const_reference        = Type const&;
     using iterator               = Type*;
     using const_iterator         = Type const*;
-    using reverse_iterator       = typename etl::reverse_iterator<iterator>;
-    using const_reverse_iterator = typename etl::reverse_iterator<const_iterator>;
+    using reverse_iterator       = etl::reverse_iterator<iterator>;
+    using const_reverse_iterator = etl::reverse_iterator<const_iterator>;
 
     /// Accesses the specified item with range checking.
     [[nodiscard]] constexpr auto operator[](size_type const pos) noexcept -> reference
@@ -300,7 +300,7 @@ struct array {
     }
 
     /// \internal
-    using array_t = conditional_t<Size == 0, empty_c_array, c_array<Type, Size + size_t{Size == 0}>>;
+    using array_t = conditional_t<Size == 0zu, empty_c_array, c_array<Type, Size + size_t{Size == 0zu}>>;
 
     /// \internal
     TETL_NO_UNIQUE_ADDRESS array_t _internal_array_do_not_use_directly; // NOLINT(readability-identifier-naming)

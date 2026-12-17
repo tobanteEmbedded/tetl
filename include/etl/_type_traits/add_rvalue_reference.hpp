@@ -27,7 +27,7 @@ struct add_rvalue_reference : decltype(detail::try_add_rvalue_reference<T>(0)) {
 /// \relates add_rvalue_reference
 /// \ingroup type_traits
 template <typename T>
-using add_rvalue_reference_t = typename add_rvalue_reference<T>::type;
+using add_rvalue_reference_t = add_rvalue_reference<T>::type;
 
 } // namespace etl
 

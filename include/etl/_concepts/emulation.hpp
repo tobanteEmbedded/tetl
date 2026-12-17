@@ -29,10 +29,10 @@ template <typename Rng>
 using range_iterator_t = decltype(etl::begin(etl::declval<Rng>()));
 
 template <typename T>
-using iterator_reference_t = typename iterator_traits<T>::reference;
+using iterator_reference_t = iterator_traits<T>::reference;
 
 template <typename T>
-using iterator_category_t = typename iterator_traits<T>::iterator_category;
+using iterator_category_t = iterator_traits<T>::iterator_category;
 
 template <typename T, typename Category, typename = void>
 struct IteratorConcept : false_type { };

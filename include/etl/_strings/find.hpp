@@ -13,7 +13,7 @@ template <typename Char, typename Traits>
     basic_string_view<Char, Traits> haystack,
     basic_string_view<Char, Traits> needle,
     typename basic_string_view<Char, Traits>::size_type pos = 0
-) noexcept -> typename basic_string_view<Char, Traits>::size_type
+) noexcept -> basic_string_view<Char, Traits>::size_type
 {
     if (needle.size() == 0 and pos <= haystack.size()) {
         return pos;

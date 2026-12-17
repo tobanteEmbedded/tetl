@@ -25,7 +25,7 @@ static constexpr auto test() -> bool
     str = str + U"tes";
     CHECK(str == U"tes");
 
-    str = str + char32_t('t');
+    str = str + static_cast<char32_t>('t');
     CHECK(str == U"test");
 
     str = str + String{U"_foo"};
@@ -34,7 +34,7 @@ static constexpr auto test() -> bool
     str = U"__" + str;
     CHECK(str == U"__test_foo");
 
-    str = char32_t('a') + str;
+    str = static_cast<char32_t>('a') + str;
     CHECK(str == U"a__test_foo"_sv);
 
     auto view = etl::u32string_view{str};

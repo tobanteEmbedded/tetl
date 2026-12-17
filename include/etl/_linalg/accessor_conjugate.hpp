@@ -21,16 +21,16 @@ struct accessor_conjugate {
         detail::conjugated_scalar<typename Accessor::reference, remove_cv_t<typename Accessor::element_type>>
     >;
     using element_type     = add_const_t<conditional_t<
-            is_arithmetic_v<remove_cv_t<typename Accessor::element_type>>,
-            typename Accessor::element_type,
-            typename reference::value_type
-        >>;
-    using data_handle_type = typename Accessor::data_handle_type;
+        is_arithmetic_v<remove_cv_t<typename Accessor::element_type>>,
+        typename Accessor::element_type,
+        typename reference::value_type
+    >>;
+    using data_handle_type = Accessor::data_handle_type;
     using offset_policy    = conditional_t<
-           is_arithmetic_v<remove_cv_t<typename Accessor::element_type>>,
-           typename Accessor::offset_policy,
-           accessor_conjugate<typename Accessor::offset_policy>
-       >;
+        is_arithmetic_v<remove_cv_t<typename Accessor::element_type>>,
+        typename Accessor::offset_policy,
+        accessor_conjugate<typename Accessor::offset_policy>
+    >;
 
     constexpr accessor_conjugate(Accessor a)
         : _nestedAccessor(a)
@@ -44,8 +44,8 @@ struct accessor_conjugate {
     }
 
     [[nodiscard]] constexpr auto
-    offset(data_handle_type p, size_t i) const noexcept(noexcept(_nestedAccessor.offset(p, i))) ->
-        typename offset_policy::data_handle_type
+    offset(data_handle_type p, size_t i) const noexcept(noexcept(_nestedAccessor.offset(p, i)))
+        -> offset_policy::data_handle_type
     {
         _nestedAccessor.offset(p, i);
     }

@@ -11,6 +11,7 @@ import etl;
 
 namespace rtos = etl::experimental::freertos;
 
+namespace {
 template <typename LoopType = rtos::once>
 struct SomeTask {
     auto run() -> void
@@ -23,6 +24,7 @@ struct SomeTask {
         rtos::delete_task(nullptr);
     }
 };
+} // namespace
 
 static auto test_all() -> bool
 {

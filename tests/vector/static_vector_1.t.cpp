@@ -145,22 +145,22 @@ static constexpr auto test_cx() -> bool
         CHECK(vec.size() == 0);
 
         // grow
-        vec.resize(etl::size_t{2});
+        vec.resize(2zu);
         CHECK(vec.size() == 2);
         CHECK(etl::all_of(begin(vec), end(vec), [](auto x) { return x == T(); }));
 
         // grow full capacity
-        vec.resize(etl::size_t{4});
+        vec.resize(4zu);
         CHECK(vec.size() == 4);
         CHECK(etl::all_of(begin(vec), end(vec), [](auto x) { return x == T(); }));
 
         // same size
-        vec.resize(etl::size_t{4});
+        vec.resize(4zu);
         CHECK(vec.size() == 4);
         CHECK(etl::all_of(begin(vec), end(vec), [](auto x) { return x == T(); }));
 
         // shrink
-        vec.resize(etl::size_t{2});
+        vec.resize(2zu);
         CHECK(vec.size() == 2);
     }
 
@@ -213,7 +213,7 @@ static constexpr auto test_cx() -> bool
 
     {
         auto vec = etl::static_vector<T, 4>{4};
-        etl::generate(etl::begin(vec), etl::end(vec), [v = T{}]() mutable { return v += T(1); });
+        etl::generate(etl::begin(vec), etl::end(vec), [v = T{}] mutable { return v += T(1); });
 
         CHECK(vec.front() == T(1));
         vec.erase(vec.begin());
@@ -223,7 +223,7 @@ static constexpr auto test_cx() -> bool
     // method
     {
         auto lhs       = etl::static_vector<T, 4>{4};
-        auto generator = [v = T{}]() mutable { return v += T(1); };
+        auto generator = [v = T{}] mutable { return v += T(1); };
 
         etl::generate(etl::begin(lhs), etl::end(lhs), generator);
         auto rhs = lhs;
@@ -237,7 +237,7 @@ static constexpr auto test_cx() -> bool
     // free function
     {
         auto lhs = etl::static_vector<T, 4>{
-            {T(1), T(2), T(3), T(4)}
+            {T(1), T(2), T(3), T(4)},
         };
         auto rhs = lhs;
         CHECK(lhs.size() == 4);

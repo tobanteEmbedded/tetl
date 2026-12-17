@@ -9,12 +9,12 @@ Checks:
   - -bugprone-exception-escape
   - -bugprone-forwarding-reference-overload
   - -bugprone-inc-dec-in-conditions
+  - -bugprone-invalid-enum-default-initialization
   - -bugprone-macro-parentheses
   - -bugprone-return-const-ref-from-parameter
   - -bugprone-signed-char-misuse
   - -bugprone-unhandled-self-assignment
 
-  - -clang-analyzer-core.*
   - -clang-analyzer-cplusplus.PlacementNew
 
   - cert-*
@@ -44,25 +44,22 @@ Checks:
   - -cppcoreguidelines-use-enum-class
 
   - hicpp-*
-  - -hicpp-deprecated-headers
-  - -hicpp-exception-baseclass
   - -hicpp-explicit-conversions
-  - -hicpp-function-size
   - -hicpp-no-array-decay
   - -hicpp-no-assembler
   - -hicpp-noexcept-move
-  - -hicpp-signed-bitwise
 
   - misc-*
   - -misc-const-correctness
   - -misc-include-cleaner
+  - -misc-multiple-inheritance
   - -misc-no-recursion
-  - -misc-redundant-expression
   - -misc-unconventional-assign-operator
   - -misc-use-anonymous-namespace
 
   - modernize-*
-  - -modernize-deprecated-headers
+  - -modernize-use-ranges
+  - -modernize-use-std-bit
   - -modernize-use-std-numbers
   - -modernize-use-std-print
 
@@ -74,24 +71,31 @@ Checks:
   - readability-*
   - readability-identifier-naming
   - -readability-avoid-nested-conditional-operator
+  - -readability-container-contains
   - -readability-container-size-empty
   - -readability-function-cognitive-complexity
-  - -readability-function-size
   - -readability-identifier-length
   - -readability-math-missing-parentheses
   - -readability-qualified-auto
   - -readability-redundant-casting
+  - -readability-redundant-parentheses
   - -readability-suspicious-call-argument
+  - -readability-uppercase-literal-suffix
   - -readability-use-concise-preprocessor-directives
 
   - -*-avoid-c-arrays
+  - -*-deprecated-headers
+  - -*-exception-baseclass
+  - -*-explicit-constructor
+  - -*-function-size
   - -*-magic-numbers
   - -*-member-init
   - -*-noexcept-destructor
   - -*-noexcept-swap
   - -*-non-private-member-variables-in-classes
-  - -*-use-equals-default
+  - -*-signed-bitwise
   - -*-special-member-functions
+  - -*-use-equals-default
   - -*-vararg
 
 WarningsAsErrors: "*"
@@ -100,6 +104,7 @@ HeaderFileExtensions: ["hpp"]
 ImplementationFileExtensions: ["cpp"]
 ExcludeHeaderFilterRegex: "(.*/include/etl/_3rd_party/*)"
 CheckOptions:
+  bugprone-signed-bitwise.IgnorePositiveIntegerLiterals: true
   cppcoreguidelines-avoid-do-while.IgnoreMacros: true
   modernize-use-trailing-return-type.TransformLambdas: none
   readability-identifier-naming.LocalVariableCase: camelBack

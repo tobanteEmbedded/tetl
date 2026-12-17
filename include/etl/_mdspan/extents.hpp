@@ -27,7 +27,7 @@ struct extents {
 
 private:
     static constexpr auto _rank           = sizeof...(Extents);
-    static constexpr auto _rank_dynamic   = ((rank_type(Extents == dynamic_extent)) + ... + 0);
+    static constexpr auto _rank_dynamic   = (static_cast<rank_type>(Extents == dynamic_extent) + ... + 0);
     static constexpr auto _static_extents = array<etl::size_t, sizeof...(Extents)>{Extents...};
 
     [[nodiscard]] static constexpr auto _dynamic_index(rank_type i) noexcept -> rank_type
@@ -144,7 +144,7 @@ public:
         if constexpr (rank() != extents<OtherIndexType, OtherExtents...>::rank()) {
             return false;
         } else {
-            for (auto i = rank_type(0); i < rank(); ++i) {
+            for (auto i = 0zu; i < rank(); ++i) {
                 if (cmp_not_equal(lhs.extent(i), rhs.extent(i))) {
                     return false;
                 }
@@ -164,8 +164,8 @@ public:
         if constexpr (rank() == 0) {
             return 1;
         } else {
-            auto result = size_t(1);
-            for (auto e = rank_type(0); e < i; ++e) {
+            auto result = 1zu;
+            for (auto e = 0zu; e < i; ++e) {
                 result *= static_cast<size_t>(extent(e));
             }
             return result;
@@ -174,7 +174,7 @@ public:
 
     [[nodiscard]] constexpr auto rev_prod_of_extents(rank_type i) const noexcept -> size_t
     {
-        auto result = size_t(1);
+        auto result = 1zu;
         for (auto e = i + 1; e < rank(); ++e) {
             result *= static_cast<size_t>(extent(e));
         }
@@ -202,7 +202,7 @@ template <typename... Integrals>
 extents(Integrals...) -> extents<etl::size_t, etl::size_t((Integrals(), etl::dynamic_extent))...>;
 
 template <typename IndexType, etl::size_t Rank>
-using dextents = typename detail::dextents_impl<IndexType, etl::make_index_sequence<Rank>>::type;
+using dextents = detail::dextents_impl<IndexType, etl::make_index_sequence<Rank>>::type;
 
 } // namespace etl
 

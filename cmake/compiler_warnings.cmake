@@ -54,14 +54,25 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang|Clang")
     target_compile_options(tetl.compiler_warnings INTERFACE
         "-Weverything"
+        "-Wno-unknown-warning-option"
 
-        "-Wno-c++98-compat-pedantic"
-        "-Wno-c++20-compat"
+		"-Wno-c++20-compat"
+		"-Wno-c++20-extensions"
+		"-Wno-c++98-compat-pedantic"
+		"-Wno-c++98-compat"
+
         "-Wno-ctad-maybe-unsupported"
         "-Wno-float-equal"
+        "-Wno-lifetime-safety-cross-tu-suggestions"
+        "-Wno-lifetime-safety-experimental-field-origin-escape"
+        "-Wno-lifetime-safety-experimental-invalidation"
+        "-Wno-lifetime-safety-intra-tu-suggestions"
         "-Wno-padded"
         "-Wno-unsafe-buffer-usage"
         "-Wno-unused-member-function"
         "-Wno-weak-vtables"
+
+        # TODO
+        "-Wno-lifetime-safety-invalidation"
     )
 endif ()

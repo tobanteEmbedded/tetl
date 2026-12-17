@@ -22,7 +22,7 @@ template <typename ForwardIt, typename T, typename Compare>
 [[nodiscard]] constexpr auto lower_bound(ForwardIt first, ForwardIt last, T const& value, Compare comp) noexcept
     -> ForwardIt
 {
-    using diff_t = typename iterator_traits<ForwardIt>::difference_type;
+    using diff_t = iterator_traits<ForwardIt>::difference_type;
     ForwardIt it{};
     diff_t count{};
     diff_t step{};

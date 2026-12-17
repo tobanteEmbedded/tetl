@@ -16,7 +16,7 @@ template <typename ScalingFactor, typename ElementType, typename Extents, typena
     return mdspan{
         x.data_handle(),
         x.mapping(),
-        accessor_scaled{alpha, x.accessor()}
+        accessor_scaled{alpha, x.accessor()},
     };
 }
 

@@ -57,10 +57,10 @@ struct bitset {
     template <typename CharT, typename Traits>
     explicit constexpr bitset(
         basic_string_view<CharT, Traits> const& str,
-        typename basic_string_view<CharT, Traits>::size_type pos = 0,
-        typename basic_string_view<CharT, Traits>::size_type n   = basic_string_view<CharT, Traits>::npos,
-        CharT zero                                               = CharT('0'),
-        CharT one                                                = CharT('1')
+        basic_string_view<CharT, Traits>::size_type pos = 0,
+        basic_string_view<CharT, Traits>::size_type n   = basic_string_view<CharT, Traits>::npos,
+        CharT zero                                      = CharT('0'),
+        CharT one                                       = CharT('1')
     )
         : bitset()
     {
@@ -90,9 +90,9 @@ struct bitset {
     template <typename CharT>
     explicit constexpr bitset(
         CharT const* str,
-        typename basic_string_view<CharT>::size_type n = basic_string_view<CharT>::npos,
-        CharT zero                                     = CharT('0'),
-        CharT one                                      = CharT('1')
+        basic_string_view<CharT>::size_type n = basic_string_view<CharT>::npos,
+        CharT zero                            = CharT('0'),
+        CharT one                             = CharT('1')
     )
         : bitset(
               n == basic_string_view<CharT>::npos ? basic_string_view<CharT>(str) : basic_string_view<CharT>(str, n),
@@ -263,7 +263,8 @@ struct bitset {
     /// \todo Currently truncates the low bits, if the string is large enough.
     template <size_t Capacity, typename CharT = char, typename Traits = char_traits<CharT>>
         requires(Capacity >= Bits)
-    [[nodiscard]] constexpr auto to_string(CharT zero = CharT('0'), CharT one = CharT('1')) const
+    [[nodiscard]] constexpr auto
+    to_string(CharT zero = static_cast<CharT>('0'), CharT one = static_cast<CharT>('1')) const
         -> basic_inplace_string<CharT, Capacity, Traits>
     {
         auto str = basic_inplace_string<CharT, Capacity, Traits>{};

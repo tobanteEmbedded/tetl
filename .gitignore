@@ -15,6 +15,7 @@
 /out
 /docs/_build*
 3rd_party
+/.clang-tidy.wip
 
 # C++
 # Prerequisites

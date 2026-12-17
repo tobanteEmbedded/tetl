@@ -41,18 +41,18 @@ private:
     storage_type _storage{};
 
 public:
-    using key_type               = typename storage_type::value_type;
-    using value_type             = typename storage_type::value_type;
+    using key_type               = storage_type::value_type;
+    using value_type             = storage_type::value_type;
     using size_type              = size_t;
     using difference_type        = ptrdiff_t;
     using key_compare            = Compare;
     using value_compare          = Compare;
     using reference              = value_type&;
     using const_reference        = value_type const&;
-    using pointer                = typename storage_type::pointer;
-    using const_pointer          = typename storage_type::const_pointer;
-    using iterator               = typename storage_type::pointer;
-    using const_iterator         = typename storage_type::const_pointer;
+    using pointer                = storage_type::pointer;
+    using const_pointer          = storage_type::const_pointer;
+    using iterator               = storage_type::pointer;
+    using const_iterator         = storage_type::const_pointer;
     using reverse_iterator       = etl::reverse_iterator<iterator>;
     using const_reverse_iterator = etl::reverse_iterator<const_iterator>;
 
@@ -297,7 +297,7 @@ public:
 
     /// \brief Exchanges the contents of the container with those of other.
     constexpr auto swap(static_set& other) noexcept(is_nothrow_swappable_v<key_type>) -> void
-        requires(is_assignable_v<key_type&, key_type &&>)
+        requires(is_assignable_v<key_type&, key_type&&>)
     {
         etl::swap(_storage, other._storage);
     }

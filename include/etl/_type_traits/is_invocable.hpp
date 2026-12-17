@@ -22,7 +22,7 @@ struct is_invocable_impl<Result, Ret, true, etl::void_t<typename Result::type>> 
 // Check if the return type can be converted to T
 template <typename Result, typename Ret>
 struct is_invocable_impl<Result, Ret, false, etl::void_t<typename Result::type>> {
-    static auto get_t() -> typename Result::type;
+    static auto get_t() -> Result::type;
     template <typename T>
     static auto use_t(T /*ignore*/) -> void;
     template <typename T, typename = decltype(use_t<T>(get_t()))>

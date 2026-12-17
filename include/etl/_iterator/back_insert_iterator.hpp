@@ -35,14 +35,14 @@ struct back_insert_iterator {
     }
 
     /// \brief Inserts the given value value to the container.
-    constexpr auto operator=(typename Container::value_type const& value) -> back_insert_iterator&
+    constexpr auto operator=(Container::value_type const& value) -> back_insert_iterator&
     {
         _container->push_back(value);
         return *this;
     }
 
     /// \brief Inserts the given value value to the container.
-    constexpr auto operator=(typename Container::value_type&& value) -> back_insert_iterator&
+    constexpr auto operator=(Container::value_type&& value) -> back_insert_iterator&
     {
         _container->push_back(etl::move(value));
         return *this;

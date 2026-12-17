@@ -12,9 +12,9 @@ namespace etl::linalg {
 
 /// \ingroup linalg
 template <in_vector InVec>
-constexpr auto idx_abs_max(InVec v) -> typename InVec::size_type
+constexpr auto idx_abs_max(InVec v) -> InVec::size_type
 {
-    constexpr auto getValue = [](typename InVec::value_type const& val) {
+    constexpr auto getValue = [](InVec::value_type const& val) {
         if constexpr (is_arithmetic_v<typename InVec::value_type>) {
             return detail::abs_if_needed(val);
         } else {
@@ -29,7 +29,7 @@ constexpr auto idx_abs_max(InVec v) -> typename InVec::size_type
 
     for (typename InVec::index_type i{0}; i < v.extent(0); ++i) {
         if (auto const val = getValue(v(i)); val > maxV) {
-            idx  = static_cast<typename InVec::size_type>(i);
+            idx  = static_cast<InVec::size_type>(i);
             maxV = val;
         }
     }

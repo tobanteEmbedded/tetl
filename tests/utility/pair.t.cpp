@@ -98,7 +98,7 @@ static constexpr auto test() -> bool
 
     // different types
     {
-        auto p     = etl::make_pair(T{0}, etl::int16_t(42));
+        auto p     = etl::make_pair(T{0}, static_cast<etl::int16_t>(42));
         auto other = etl::pair<T, etl::int32_t>{p};
 
         CHECK_SAME_TYPE(decltype(other.first), decltype(p.first));
@@ -122,7 +122,7 @@ static constexpr auto test() -> bool
 
     // different types
     {
-        auto p     = etl::make_pair(T{0}, etl::int16_t(42));
+        auto p     = etl::make_pair(T{0}, static_cast<etl::int16_t>(42));
         auto other = etl::pair<T, etl::int32_t>{etl::move(p)};
 
         CHECK_SAME_TYPE(decltype(other.first), decltype(p.first));
@@ -142,7 +142,7 @@ static constexpr auto test() -> bool
     }
     // different types
     {
-        auto p     = etl::make_pair(T{0}, etl::int16_t(42));
+        auto p     = etl::make_pair(T{0}, static_cast<etl::int16_t>(42));
         auto other = etl::pair<T, etl::int32_t>{};
         other      = p;
 
@@ -164,7 +164,7 @@ static constexpr auto test() -> bool
     // different types
     {
         auto other = etl::pair<T, etl::int32_t>{};
-        auto p     = etl::make_pair(T{0}, etl::int16_t(42));
+        auto p     = etl::make_pair(T{0}, static_cast<etl::int16_t>(42));
         other      = etl::move(p);
 
         CHECK_SAME_TYPE(decltype(other.first), decltype(p.first));

@@ -27,8 +27,8 @@ template <typename T>
         CHECK_FALSE(str.full());
         CHECK(str.empty());
         CHECK(str.capacity() == str.max_size());
-        CHECK(str.size() == etl::size_t(0));
-        CHECK(str.length() == etl::size_t(0));
+        CHECK(str.size() == 0zu);
+        CHECK(str.length() == 0zu);
     }
 
     {
@@ -117,8 +117,8 @@ template <typename T>
         string dest{sv};
 
         CHECK_FALSE(dest.full());
-        CHECK(dest.size() == etl::size_t(4));
-        CHECK(dest.length() == etl::size_t(4));
+        CHECK(dest.size() == 4zu);
+        CHECK(dest.length() == 4zu);
         CHECK(dest[0] == 't');
         CHECK(dest[1] == 'e');
         CHECK(dest[2] == 's');
@@ -130,8 +130,8 @@ template <typename T>
         string dest{sv, 2, 2};
 
         CHECK_FALSE(dest.full());
-        CHECK(dest.size() == etl::size_t(2));
-        CHECK(dest.length() == etl::size_t(2));
+        CHECK(dest.size() == 2zu);
+        CHECK(dest.length() == 2zu);
         CHECK(dest[0] == 's');
         CHECK(dest[1] == 't');
     }

@@ -18,7 +18,7 @@ constexpr auto matrix_product(InMat1 a, InMat2 b, OutMat c) -> void
     TETL_PRECONDITION(detail::multipliable(a, b, c));
 
     using index_type = detail::common_index_type_t<InMat1, InMat2, OutMat>;
-    using sum_type   = typename OutMat::element_type;
+    using sum_type   = OutMat::element_type;
 
     for (auto i = index_type{0}; i < static_cast<index_type>(a.extent(0)); ++i) {
         for (auto j = index_type{0}; j < static_cast<index_type>(b.extent(1)); ++j) {

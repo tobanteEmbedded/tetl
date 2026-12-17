@@ -20,9 +20,9 @@ namespace etl {
 template <typename Extents>
 struct layout_stride::mapping {
     using extents_type = Extents;
-    using index_type   = typename extents_type::index_type;
-    using size_type    = typename extents_type::size_type;
-    using rank_type    = typename extents_type::rank_type;
+    using index_type   = extents_type::index_type;
+    using size_type    = extents_type::size_type;
+    using rank_type    = extents_type::rank_type;
     using layout_type  = layout_stride;
 
 private:

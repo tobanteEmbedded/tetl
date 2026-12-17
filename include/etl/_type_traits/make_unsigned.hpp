@@ -73,7 +73,7 @@ template <typename Type>
 struct make_unsigned : etl::detail::make_unsigned<Type> { };
 
 template <typename T>
-using make_unsigned_t = typename make_unsigned<T>::type;
+using make_unsigned_t = make_unsigned<T>::type;
 
 } // namespace etl
 
