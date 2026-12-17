@@ -63,7 +63,7 @@ template <typename Ptr>
     requires etl::is_pointer_v<Ptr>
 constexpr auto midpoint(Ptr a, Ptr b) noexcept -> Ptr
 {
-    return a + etl::midpoint(static_cast<etl::ptrdiff_t>(0), b - a);
+    return a + etl::midpoint(0z, b - a);
 }
 
 } // namespace etl
