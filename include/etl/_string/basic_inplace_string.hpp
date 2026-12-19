@@ -44,8 +44,6 @@ struct basic_inplace_string {
     static constexpr bool string_view_like
         = is_convertible_v<T const&, basic_string_view<Char, Traits>> and not is_convertible_v<T const&, Char const*>;
 
-    using internal_size_t = etl::smallest_size_t<Capacity>;
-
 public:
     using value_type             = Char;
     using size_type              = etl::size_t;
@@ -1426,6 +1424,8 @@ private:
         }
 
     private:
+        using internal_size_t = etl::smallest_size_t<Capacity>;
+
         internal_size_t _size{};
         etl::array<Char, Capacity + 1> _buffer{};
     };
