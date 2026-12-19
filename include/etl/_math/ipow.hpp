@@ -12,8 +12,8 @@ namespace etl {
 template <builtin_integer Int>
 [[nodiscard]] constexpr auto ipow(Int base, Int exponent) noexcept -> Int
 {
-    auto result = Int(1);
-    for (auto i = Int(0); i < exponent; ++i) {
+    auto result = Int{1};
+    for (auto i = Int{0}; i < exponent; ++i) {
         result *= base;
     }
     return result;
@@ -25,15 +25,15 @@ template <unsigned long long Base, builtin_integer Int>
     using UInt = etl::make_unsigned_t<Int>;
 
     if constexpr (Base == 2ULL) {
-        return static_cast<Int>(UInt(1) << UInt(exponent));
+        return static_cast<Int>(UInt{1} << static_cast<UInt>(exponent));
     } else if constexpr (Base == 4ULL) {
-        return static_cast<Int>(UInt(1) << UInt(exponent * Int(2)));
+        return static_cast<Int>(UInt{1} << static_cast<UInt>(exponent * Int{2}));
     } else if constexpr (Base == 8ULL) {
-        return static_cast<Int>(UInt(1) << UInt(exponent * Int(3)));
+        return static_cast<Int>(UInt{1} << static_cast<UInt>(exponent * Int{3}));
     } else if constexpr (Base == 16ULL) {
-        return static_cast<Int>(UInt(1) << UInt(exponent * Int(4)));
+        return static_cast<Int>(UInt{1} << static_cast<UInt>(exponent * Int{4}));
     } else if constexpr (Base == 32ULL) {
-        return static_cast<Int>(UInt(1) << UInt(exponent * Int(5)));
+        return static_cast<Int>(UInt{1} << static_cast<UInt>(exponent * Int{5}));
     } else {
         return etl::ipow(static_cast<Int>(Base), exponent);
     }

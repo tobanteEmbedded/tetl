@@ -1390,7 +1390,7 @@ private:
 
         [[nodiscard]] constexpr auto get_size() const noexcept
         {
-            return Capacity - size_type(_buffer[Capacity]);
+            return Capacity - static_cast<size_t>(_buffer[Capacity]);
         }
 
         constexpr auto set_size(size_t size) noexcept
@@ -1417,7 +1417,7 @@ private:
 
         [[nodiscard]] constexpr auto get_size() const noexcept
         {
-            return size_t(_size);
+            return static_cast<size_t>(_size);
         }
 
         constexpr auto set_size(size_t size) noexcept

@@ -32,17 +32,15 @@ private:
 
     [[nodiscard]] static constexpr auto _dynamic_index(rank_type i) noexcept -> rank_type
     {
-        return []<etl::size_t... Idxs>(etl::size_t idx, etl::index_sequence<Idxs...> /*is*/) {
-            // NOLINTNEXTLINE(bugprone-misplaced-widening-cast)
-            return static_cast<rank_type>((((Idxs < idx) ? (Extents == dynamic_extent ? 1 : 0) : 0) + ... + 0));
-        }(i, etl::make_index_sequence<rank()>{});
+        return [i]<etl::size_t... Idxs>(etl::index_sequence<Idxs...> /*is*/) {
+            return ((Idxs < i ? (Extents == dynamic_extent ? 1zu : 0zu) : 0zu) + ... + 0zu);
+        }(etl::make_index_sequence<rank()>{});
     }
 
     [[nodiscard]] static constexpr auto _dynamic_index_inv(rank_type i) noexcept -> rank_type
     {
-        // TODO: this is horrible!
-        auto result = rank_type{};
-        for (rank_type r{0}; r < rank(); ++r) {
+        auto result = 0zu;
+        for (auto r = 0zu; r < rank(); ++r) {
             if (_dynamic_index(r) == i) {
                 result = i;
             }
@@ -71,12 +69,12 @@ public:
         if constexpr (rank_dynamic() == 0) {
             return static_cast<index_type>(static_extent(i));
         } else if constexpr (rank_dynamic() == rank()) {
-            return _extents[static_cast<etl::size_t>(i)];
+            return _extents[i];
         } else {
             if (auto const ext = static_extent(i); ext != dynamic_extent) {
                 return static_cast<index_type>(ext);
             }
-            return _extents[static_cast<etl::size_t>(_dynamic_index(i))];
+            return _extents[_dynamic_index(i)];
         }
     }
 
@@ -175,7 +173,7 @@ public:
     [[nodiscard]] constexpr auto rev_prod_of_extents(rank_type i) const noexcept -> size_t
     {
         auto result = 1zu;
-        for (auto e = i + 1; e < rank(); ++e) {
+        for (auto e = i + 1zu; e < rank(); ++e) {
             result *= static_cast<size_t>(extent(e));
         }
         return result;

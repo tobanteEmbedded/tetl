@@ -194,7 +194,7 @@ template <integral Int, to_integer_options Options = to_integer_options{}>
             if (value == numeric_limits<Int>::min()) {
                 return overflowError(pos, etl::false_type{});
             }
-            value *= Int(-1);
+            value *= Int{-1};
         }
     }
 

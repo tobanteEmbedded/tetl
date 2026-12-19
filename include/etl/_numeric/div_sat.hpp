@@ -18,7 +18,7 @@ template <builtin_integer Int>
 {
     TETL_PRECONDITION(y != 0);
     if constexpr (etl::is_signed_v<Int>) {
-        if (x == etl::numeric_limits<Int>::min() and y == Int(-1)) {
+        if (x == etl::numeric_limits<Int>::min() and y == Int{-1}) {
             return etl::numeric_limits<Int>::max();
         }
     }
