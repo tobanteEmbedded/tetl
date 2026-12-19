@@ -18,25 +18,34 @@ namespace etl {
 
 namespace detail {
 
+template <etl::builtin_integer BiggerInt, etl::builtin_integer Int>
+[[nodiscard]] constexpr auto add_with_bigger_int(Int x, Int y) noexcept -> Int
+{
+    constexpr auto min = static_cast<BiggerInt>(etl::numeric_limits<Int>::min());
+    constexpr auto max = static_cast<BiggerInt>(etl::numeric_limits<Int>::max());
+
+    auto const sum = static_cast<BiggerInt>(x) + static_cast<BiggerInt>(y);
+    return static_cast<Int>(etl::clamp(sum, min, max));
+}
+
 template <etl::builtin_integer Int>
 [[nodiscard]] constexpr auto add_sat_fallback(Int x, Int y) noexcept -> Int
 {
-    constexpr auto min = etl::numeric_limits<Int>::min();
-    constexpr auto max = etl::numeric_limits<Int>::max();
-
-    if constexpr (sizeof(Int) < sizeof(int) and etl::same_as<decltype(x + y), int>) {
-        return Int(etl::clamp(x + y, int(min), int(max)));
-    } else if constexpr (sizeof(Int) < sizeof(unsigned) and etl::same_as<decltype(x + y), unsigned>) {
-        return Int(etl::clamp(x + y, unsigned(min), unsigned(max)));
+    if constexpr (sizeof(Int) == 1 and is_signed_v<Int>) {
+        return add_with_bigger_int<int>(x, y);
+    } else if constexpr (sizeof(Int) == 1 and is_unsigned_v<Int>) {
+        return add_with_bigger_int<unsigned>(x, y);
     } else if constexpr (sizeof(Int) == 2 and is_signed_v<Int>) {
-        return Int(etl::clamp(etl::int32_t(x) + etl::int32_t(y), etl::int32_t(min), etl::int32_t(max)));
+        return add_with_bigger_int<etl::int32_t>(x, y);
     } else if constexpr (sizeof(Int) == 2 and is_unsigned_v<Int>) {
-        return Int(etl::clamp(etl::uint32_t(x) + etl::uint32_t(y), etl::uint32_t(min), etl::uint32_t(max)));
+        return add_with_bigger_int<etl::uint32_t>(x, y);
     } else if constexpr (sizeof(Int) == 4 and is_signed_v<Int>) {
-        return Int(etl::clamp(etl::int64_t(x) + etl::int64_t(y), etl::int64_t(min), etl::int64_t(max)));
+        return add_with_bigger_int<etl::int64_t>(x, y);
     } else if constexpr (sizeof(Int) == 4 and is_unsigned_v<Int>) {
-        return Int(etl::clamp(etl::uint64_t(x) + etl::uint64_t(y), etl::uint64_t(min), etl::uint64_t(max)));
+        return add_with_bigger_int<etl::uint64_t>(x, y);
     } else {
+        constexpr auto min = etl::numeric_limits<Int>::min();
+        constexpr auto max = etl::numeric_limits<Int>::max();
         if (x >= 0) {
             if (max - x < y) {
                 return max;
@@ -66,7 +75,7 @@ template <etl::builtin_integer Int>
     if constexpr (is_unsigned_v<Int>) {
         return max;
     } else {
-        if (x > Int(0)) {
+        if (x > Int{0}) {
             return max;
         }
         return min;
