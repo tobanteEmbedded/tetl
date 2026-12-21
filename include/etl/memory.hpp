@@ -33,6 +33,5 @@
 
 // Non-standard extensions
 #include <etl/_memory/monotonic_allocator.hpp>
-#include <etl/_memory/small_ptr.hpp>
 
 #endif // TETL_MEMORY_HPP

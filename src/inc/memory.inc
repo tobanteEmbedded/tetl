@@ -28,6 +28,5 @@ using etl::ranges::destroy_at;
 
 // Non-standard extensions
 using etl::monotonic_allocator;
-using etl::small_ptr;
 
 } // namespace etl
