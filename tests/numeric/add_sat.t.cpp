@@ -35,29 +35,32 @@ static constexpr auto test(auto add) -> bool
 
 static constexpr auto test_all() -> bool
 {
-    CHECK(test<unsigned char>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<unsigned short>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<unsigned int>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<unsigned long>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<unsigned long long>([](auto x, auto y) { return etl::add_sat(x, y); }));
+    auto const add      = [](auto x, auto y) { return etl::add_sat(x, y); };
+    auto const fallback = [](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); };
 
-    CHECK(test<signed char>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<signed short>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<signed int>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<signed long>([](auto x, auto y) { return etl::add_sat(x, y); }));
-    CHECK(test<signed long long>([](auto x, auto y) { return etl::add_sat(x, y); }));
+    CHECK(test<unsigned char>(add));
+    CHECK(test<unsigned short>(add));
+    CHECK(test<unsigned int>(add));
+    CHECK(test<unsigned long>(add));
+    CHECK(test<unsigned long long>(add));
 
-    CHECK(test<unsigned char>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<unsigned short>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<unsigned int>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<unsigned long>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<unsigned long long>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
+    CHECK(test<signed char>(add));
+    CHECK(test<signed short>(add));
+    CHECK(test<signed int>(add));
+    CHECK(test<signed long>(add));
+    CHECK(test<signed long long>(add));
 
-    CHECK(test<signed char>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<signed short>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<signed int>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<signed long>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
-    CHECK(test<signed long long>([](auto x, auto y) { return etl::detail::add_sat_fallback(x, y); }));
+    CHECK(test<unsigned char>(fallback));
+    CHECK(test<unsigned short>(fallback));
+    CHECK(test<unsigned int>(fallback));
+    CHECK(test<unsigned long>(fallback));
+    CHECK(test<unsigned long long>(fallback));
+
+    CHECK(test<signed char>(fallback));
+    CHECK(test<signed short>(fallback));
+    CHECK(test<signed int>(fallback));
+    CHECK(test<signed long>(fallback));
+    CHECK(test<signed long long>(fallback));
 
     return true;
 }

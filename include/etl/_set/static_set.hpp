@@ -29,12 +29,7 @@ namespace etl {
 template <typename Key, size_t Capacity, typename Compare = less<Key>>
 struct static_set {
 private:
-    // TODO: Currently static_set only supports default constructible
-    // comparators. This is because storing the Compare object would take up at
-    // least 1 extra byte. Probably even more because of alignment. The fix is
-    // to create a conditional storage struct depending on if the Compare
-    // template argument can be default constructed. If so: construct it on
-    // demand. If not: store it as a member.
+    // TODO: Currently static_set only supports default constructible comparators.
     static_assert(is_default_constructible_v<Compare>);
 
     using storage_type = static_vector<Key, Capacity>;

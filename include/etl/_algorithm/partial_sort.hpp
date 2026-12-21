@@ -5,6 +5,7 @@
 #define TETL_ALGORITHM_PARTIAL_SORT_HPP
 
 #include <etl/_algorithm/sort.hpp>
+#include <etl/_functional/less.hpp>
 #include <etl/_utility/ignore_unused.hpp>
 
 namespace etl {
@@ -28,8 +29,7 @@ constexpr auto partial_sort(RandomIt first, RandomIt middle, RandomIt last, Comp
 template <typename RandomIt>
 constexpr auto partial_sort(RandomIt first, RandomIt middle, RandomIt last) -> void
 {
-    etl::ignore_unused(middle);
-    etl::sort(first, last);
+    etl::partial_sort(first, middle, last, etl::less());
 }
 
 } // namespace etl

@@ -69,8 +69,6 @@ auto main() -> int
     etl::string_view view = str;
     assert(view.size() == str.size());
 
-    // TODO: find & friends
-
     // to_string
     ::printf("to_string<8>(1): '%s'\n", etl::to_string<8>(1).c_str());
     ::printf("to_string<8>(16384): '%s'\n", etl::to_string<8>(16384).c_str());

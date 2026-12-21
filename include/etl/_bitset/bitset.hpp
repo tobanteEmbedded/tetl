@@ -260,7 +260,6 @@ struct bitset {
     /// of true. The resulting string contains Bits characters with the first
     /// character corresponds to the last (Bits-1th) bit and the last character
     /// corresponding to the first bit.
-    /// \todo Currently truncates the low bits, if the string is large enough.
     template <size_t Capacity, typename CharT = char, typename Traits = char_traits<CharT>>
         requires(Capacity >= Bits)
     [[nodiscard]] constexpr auto
