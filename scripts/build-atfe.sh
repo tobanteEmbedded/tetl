@@ -14,7 +14,7 @@ mkdir -p "$build_dir"
 } > "$build_dir/microbit.ld"
 
 cmake -S . -B "$build_dir" \
-    -G Ninja -D CMAKE_BUILD_TYPE=Release \
+    -G Ninja -D CMAKE_BUILD_TYPE=MinSizeRel \
     --toolchain cmake/toolchain/arm-atfe.cmake \
     -D ATFE_TOOLCHAIN="$toolchain_root" \
     -D CMAKE_CROSSCOMPILING_EMULATOR="qemu-system-arm;-M;microbit;-semihosting;-nographic;-kernel" \
