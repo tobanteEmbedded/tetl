@@ -33,9 +33,6 @@
 
 // Non-standard extensions
 #include <etl/_memory/monotonic_allocator.hpp>
-#include <etl/_memory/pointer_int_pair.hpp>
-#include <etl/_memory/pointer_int_pair_info.hpp>
-#include <etl/_memory/pointer_like_traits.hpp>
 #include <etl/_memory/small_ptr.hpp>
 
 #endif // TETL_MEMORY_HPP
