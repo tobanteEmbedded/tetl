@@ -12,8 +12,28 @@ import etl;
     #include <etl/type_traits.hpp>
 #endif
 
-#define CHECK(...)           TETL_ASSERT_IMPL((__VA_ARGS__))
-#define CHECK_FALSE(...)     TETL_ASSERT_IMPL(not(__VA_ARGS__))
+namespace tetl_test {
+// Pass the result as an argument so Clang does not fold the entire check as an if condition.
+constexpr auto check(bool passed, etl::assert_msg const& msg) -> void
+{
+    if (not passed) [[unlikely]] {
+        etl::assert_handler(msg);
+    }
+}
+} // namespace tetl_test
+
+#define CHECK(...)                                                                                                     \
+    ::tetl_test::check(                                                                                                \
+        static_cast<bool>((__VA_ARGS__)),                                                                              \
+        etl::assert_msg{                                                                                               \
+            __LINE__,                                                                                                  \
+            __FILE__,                                                                                                  \
+            __func__,                                                                                                  \
+            #__VA_ARGS__,                                                                                              \
+        }                                                                                                              \
+    )
+
+#define CHECK_FALSE(...)     CHECK(not(__VA_ARGS__))
 #define CHECK_NOEXCEPT(...)  CHECK(noexcept(__VA_ARGS__))
 #define CHECK_SAME_TYPE(...) CHECK(etl::is_same_v<__VA_ARGS__>)
 #define STATIC_CHECK(...)                                                                                              \
