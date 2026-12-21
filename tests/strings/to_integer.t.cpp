@@ -24,8 +24,8 @@ constexpr auto test() -> bool
     using namespace etl::strings;
 
     constexpr auto noOverflowChecks = to_integer_options{
-        .skip_whitespace = true,
-        .check_overflow  = false,
+        .skip_leading_whitespace = true,
+        .check_overflow          = false,
     };
 
     CHECK(to_integer<Int>({}, 10).end == nullptr);
