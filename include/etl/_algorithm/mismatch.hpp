@@ -4,6 +4,7 @@
 #ifndef TETL_ALGORITHM_MISMATCH_HPP
 #define TETL_ALGORITHM_MISMATCH_HPP
 
+#include <etl/_functional/equal_to.hpp>
 #include <etl/_utility/pair.hpp>
 
 namespace etl {

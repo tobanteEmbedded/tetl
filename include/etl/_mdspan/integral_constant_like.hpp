@@ -7,6 +7,7 @@
 #include <etl/_concepts/convertible_to.hpp>
 #include <etl/_cstddef/size_t.hpp>
 #include <etl/_mdspan/strided_slice.hpp>
+#include <etl/_tuple/tuple_element.hpp>
 #include <etl/_type_traits/always_false.hpp>
 #include <etl/_type_traits/bool_constant.hpp>
 #include <etl/_type_traits/is_integral.hpp>

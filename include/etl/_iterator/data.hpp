@@ -4,6 +4,8 @@
 #ifndef TETL_ITERATOR_DATA_HPP
 #define TETL_ITERATOR_DATA_HPP
 
+#include <etl/_cstddef/size_t.hpp>
+
 namespace etl {
 
 /// Returns a pointer to the block of memory containing the elements of the container.

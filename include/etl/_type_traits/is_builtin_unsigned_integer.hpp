@@ -24,8 +24,6 @@ struct is_builtin_unsigned_integer
 template <typename T>
 inline constexpr auto is_builtin_unsigned_integer_v = is_builtin_unsigned_integer<T>::value;
 
-/// @}
-
 } // namespace etl
 
 #endif // TETL_TYPE_TRAITS_IS_BUILTIN_UNSIGNED_INTEGER_HPP

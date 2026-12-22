@@ -10,6 +10,7 @@
 #include <etl/_iterator/iterator_traits.hpp>
 #include <etl/_iterator/next.hpp>
 #include <etl/_iterator/prev.hpp>
+#include <etl/_type_traits/is_default_constructible.hpp>
 
 namespace etl {
 

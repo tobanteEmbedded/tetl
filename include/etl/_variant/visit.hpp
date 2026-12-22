@@ -18,6 +18,7 @@
 #include <etl/_utility/forward.hpp>
 #include <etl/_utility/index_sequence.hpp>
 #include <etl/_variant/variant_fwd.hpp>
+#include <etl/_variant/variant_size.hpp>
 
 namespace etl {
 
