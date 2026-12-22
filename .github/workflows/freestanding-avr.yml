@@ -39,6 +39,7 @@ jobs:
           -D CMAKE_TOOLCHAIN_FILE=cmake/toolchain/avr-gcc.cmake
           -D CMAKE_CXX_STANDARD=${{ matrix.cxx }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
           -D TETL_BUILD_CONTRACT_CHECKS=OFF
 
       - name: Build tests -- Debug

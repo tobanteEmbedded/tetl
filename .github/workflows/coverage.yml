@@ -39,6 +39,7 @@ jobs:
           -D CMAKE_BUILD_TYPE=Debug
           -D CMAKE_CXX_FLAGS="--coverage"
           -D CMAKE_EXE_LINKER_FLAGS="--coverage"
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
           -D TETL_BUILD_CONTRACT_CHECKS=OFF
 
       - name: CMake build

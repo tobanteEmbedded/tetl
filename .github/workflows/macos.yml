@@ -34,6 +34,7 @@ jobs:
           -G "Ninja Multi-Config"
           -D CMAKE_CXX_STANDARD=${{ matrix.config.cxx }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=${{ matrix.config.werror }}
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: CMake build -- Debug
         run: cmake --build build --config Debug

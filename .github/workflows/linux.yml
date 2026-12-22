@@ -33,7 +33,7 @@ jobs:
           ]
         cxx_std: [23]
       fail-fast: false
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     name: ${{ matrix.compiler.cc }} (C++${{ matrix.cxx_std }})
     steps:
       - name: Check out code
@@ -68,6 +68,7 @@ jobs:
           -D CMAKE_CXX_FLAGS="-g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined"
           -D CMAKE_EXE_LINKER_FLAGS="-g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined"
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
           -D TETL_BUILD_CONTRACT_CHECKS_SAFE=ON
 
       - name: CMake build -- Debug
