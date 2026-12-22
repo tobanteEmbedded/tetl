@@ -24,20 +24,6 @@ function(tetl_add_fuzz_test _target)
 
     add_executable(${target_name} "src/${target_name}.cpp")
     target_include_directories(${target_name} PRIVATE "./include" "../include")
-    target_compile_options(${target_name} PRIVATE
-        "-Werror"
-        "-Weverything"
-        "-Wno-c++98-compat-pedantic"
-        "-Wno-c++98-compat"
-        "-Wno-ctad-maybe-unsupported"
-        "-Wno-exit-time-destructors"
-        "-Wno-float-equal"
-        "-Wno-implicit-int-conversion"
-        "-Wno-missing-prototypes"
-        "-Wno-nrvo"
-        "-Wno-padded"
-        "-Wno-unsafe-buffer-usage"
-    )
 
     add_test(NAME "${target_name}" COMMAND ${target_name} -max_total_time=60)
     set_tests_properties("${target_name}" PROPERTIES ENVIRONMENT "LLVM_PROFILE_FILE=raw/%p-%m.profraw")
