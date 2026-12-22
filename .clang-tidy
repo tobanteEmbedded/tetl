@@ -5,7 +5,6 @@ Checks:
 
   - bugprone-*
   - -bugprone-casting-through-void
-  - -bugprone-easily-swappable-parameters
   - -bugprone-exception-escape
   - -bugprone-forwarding-reference-overload
   - -bugprone-inc-dec-in-conditions
@@ -73,7 +72,6 @@ Checks:
   - -readability-avoid-nested-conditional-operator
   - -readability-container-contains
   - -readability-container-size-empty
-  - -readability-function-cognitive-complexity
   - -readability-identifier-length
   - -readability-math-missing-parentheses
   - -readability-qualified-auto
@@ -104,9 +102,13 @@ HeaderFileExtensions: ["hpp"]
 ImplementationFileExtensions: ["cpp"]
 ExcludeHeaderFilterRegex: "(.*/include/etl/_3rd_party/*)"
 CheckOptions:
+  bugprone-easily-swappable-parameters.MinimumLength: 3
   bugprone-signed-bitwise.IgnorePositiveIntegerLiterals: true
   cppcoreguidelines-avoid-do-while.IgnoreMacros: true
   modernize-use-trailing-return-type.TransformLambdas: none
+  readability-function-cognitive-complexity.DescribeBasicIncrements: false
+  readability-function-cognitive-complexity.IgnoreMacros: true
+  readability-function-cognitive-complexity.Threshold: 30
   readability-identifier-naming.LocalVariableCase: camelBack
   readability-identifier-naming.NamespaceCase: lower_case
   readability-identifier-naming.ParameterCase: camelBack
