@@ -16,8 +16,7 @@
 namespace etl {
 
 template <typename... Ts>
-union variadic_union {
-};
+union variadic_union { };
 
 template <typename T, typename... Ts>
 union TETL_TRIVIAL_ABI variadic_union<T, Ts...> {

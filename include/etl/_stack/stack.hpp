@@ -30,10 +30,10 @@ namespace etl {
 /// \ingroup stack
 template <typename T, typename Container>
 struct stack {
-    using value_type      = typename Container::value_type;
-    using reference       = typename Container::reference;
-    using const_reference = typename Container::const_reference;
-    using size_type       = typename Container::size_type;
+    using value_type      = Container::value_type;
+    using reference       = Container::reference;
+    using const_reference = Container::const_reference;
+    using size_type       = Container::size_type;
     using container_type  = Container;
 
     /// \brief Default constructor. Value-initializes the container.

@@ -7,6 +7,7 @@
 #include <etl/_concepts/convertible_to.hpp>
 #include <etl/_cstddef/size_t.hpp>
 #include <etl/_mdspan/strided_slice.hpp>
+#include <etl/_tuple/tuple_element.hpp>
 #include <etl/_type_traits/always_false.hpp>
 #include <etl/_type_traits/bool_constant.hpp>
 #include <etl/_type_traits/is_integral.hpp>
@@ -75,7 +76,7 @@ template <etl::size_t K, typename Extents, typename... SliceSpecifiers>
 {
     auto sk         = nth_slice_specifier<K>(slices...);
     using Sk        = decltype(sk);
-    using IndexType = typename Extents::index_type;
+    using IndexType = Extents::index_type;
 
     if constexpr (etl::convertible_to<Sk, IndexType>) {
         return static_cast<IndexType>(de_ice(sk)) + IndexType(1);

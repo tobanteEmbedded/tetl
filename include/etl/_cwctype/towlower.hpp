@@ -20,7 +20,7 @@ namespace etl {
 [[nodiscard]] constexpr auto towlower(wint_t ch) noexcept -> wint_t
 {
     if (iswupper(ch) != 0) {
-        return ch + wint_t(32);
+        return ch + static_cast<wint_t>(32);
     }
     return ch;
 }

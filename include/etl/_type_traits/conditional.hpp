@@ -22,7 +22,7 @@ struct conditional<false, T, F> {
 /// \ingroup type_traits
 /// \relates conditional
 template <bool B, typename T, typename F>
-using conditional_t = typename conditional<B, T, F>::type;
+using conditional_t = conditional<B, T, F>::type;
 
 } // namespace etl
 

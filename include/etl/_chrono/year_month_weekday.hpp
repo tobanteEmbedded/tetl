@@ -10,6 +10,7 @@
 #include <etl/_chrono/weekday.hpp>
 #include <etl/_chrono/weekday_indexed.hpp>
 #include <etl/_chrono/year.hpp>
+#include <etl/_chrono/year_month.hpp>
 
 namespace etl::chrono {
 

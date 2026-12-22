@@ -16,7 +16,7 @@ namespace etl {
 template <typename BidirIt>
 constexpr auto reverse(BidirIt first, BidirIt last) -> void
 {
-    using category = typename etl::iterator_traits<BidirIt>::iterator_category;
+    using category = etl::iterator_traits<BidirIt>::iterator_category;
     if constexpr (etl::is_base_of_v<etl::random_access_iterator_tag, category>) {
         if (first == last) {
             return;

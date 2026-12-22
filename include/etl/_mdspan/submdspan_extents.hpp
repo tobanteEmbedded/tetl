@@ -21,7 +21,7 @@ namespace detail {
 template <etl::size_t K, typename Extent, typename Sk>
 constexpr auto submdspan_static_extent()
 {
-    using IndexT = typename Extent::index_type;
+    using IndexT = Extent::index_type;
 
     if constexpr (Extent::static_extent(Extent::rank() - K) != etl::dynamic_extent) {
         if constexpr (etl::is_convertible_v<Sk, etl::full_extent_t>) {
@@ -33,8 +33,8 @@ constexpr auto submdspan_static_extent()
                 return de_ice(etl::tuple_element_t<1, Sk>()) - de_ice(etl::tuple_element_t<0, Sk>());
             }
         } else if constexpr (is_strided_slice<Sk>) {
-            using ExtT    = typename Sk::extent_type;
-            using StrideT = typename Sk::stride_type;
+            using ExtT    = Sk::extent_type;
+            using StrideT = Sk::stride_type;
             if constexpr (integral_constant_like<ExtT> and not integral_constant_like<StrideT> and ExtT() == 0) {
                 return 0;
             } else if constexpr (integral_constant_like<ExtT> and integral_constant_like<StrideT>) {

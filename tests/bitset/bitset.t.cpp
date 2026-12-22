@@ -158,7 +158,7 @@ static constexpr auto test_bitset() -> bool
     }
 
     {
-        using ref_type = typename etl::bitset<N>::reference;
+        using ref_type = etl::bitset<N>::reference;
         auto bits      = etl::bitset<N>{};
 
         ref_type r1 = bits[0];

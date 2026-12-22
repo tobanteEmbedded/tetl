@@ -22,11 +22,11 @@ namespace etl {
 template <typename Iter>
 struct reverse_iterator {
     using iterator_type     = Iter;
-    using value_type        = typename iterator_traits<Iter>::value_type;
-    using difference_type   = typename etl::iterator_traits<Iter>::difference_type;
-    using reference         = typename etl::iterator_traits<Iter>::reference;
-    using pointer           = typename etl::iterator_traits<Iter>::pointer;
-    using iterator_category = typename etl::iterator_traits<Iter>::iterator_category;
+    using value_type        = iterator_traits<Iter>::value_type;
+    using difference_type   = etl::iterator_traits<Iter>::difference_type;
+    using reference         = etl::iterator_traits<Iter>::reference;
+    using pointer           = etl::iterator_traits<Iter>::pointer;
+    using iterator_category = etl::iterator_traits<Iter>::iterator_category;
 
     /// Constructs a new iterator adaptor.
     ///

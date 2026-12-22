@@ -20,7 +20,7 @@ namespace etl {
 /// \ingroup cwctype
 [[nodiscard]] constexpr auto iswcntrl(wint_t ch) noexcept -> int
 {
-    return static_cast<int>((ch <= wint_t(0x1F)) or ch == wint_t(0x7F));
+    return static_cast<int>((ch <= static_cast<wint_t>(0x1F)) or ch == static_cast<wint_t>(0x7F));
 }
 
 } // namespace etl

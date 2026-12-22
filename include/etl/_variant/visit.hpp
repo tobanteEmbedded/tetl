@@ -18,6 +18,7 @@
 #include <etl/_utility/forward.hpp>
 #include <etl/_utility/index_sequence.hpp>
 #include <etl/_variant/variant_fwd.hpp>
+#include <etl/_variant/variant_size.hpp>
 
 namespace etl {
 
@@ -36,7 +37,7 @@ template <template <typename...> typename D, typename... Ts>
 struct is_detected_impl<D, void_t<D<Ts...>>, Ts...> : true_type { };
 
 template <template <typename...> typename D, typename... Ts>
-using is_detected = typename is_detected_impl<D, void, Ts...>::type;
+using is_detected = is_detected_impl<D, void, Ts...>::type;
 
 template <template <typename...> typename D, typename... Ts>
 constexpr bool is_detected_v = is_detected<D, Ts...>::value;

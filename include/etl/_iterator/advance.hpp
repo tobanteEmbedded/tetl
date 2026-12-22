@@ -22,7 +22,7 @@ namespace etl {
 template <typename It, typename Distance>
 constexpr auto advance(It& it, Distance n) -> void
 {
-    using category = typename iterator_traits<It>::iterator_category;
+    using category = iterator_traits<It>::iterator_category;
     static_assert(is_base_of_v<input_iterator_tag, category>);
 
     auto dist = typename iterator_traits<It>::difference_type(n);

@@ -11,10 +11,10 @@ namespace etl::detail {
 enum struct order_result : etl::int8_t {
     less    = -1,
     equal   = 0,
-    greater = 1
+    greater = 1,
 };
 enum struct compare_result : etl::int8_t {
-    unordered = -127
+    unordered = -127,
 };
 
 } // namespace etl::detail

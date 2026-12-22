@@ -9,6 +9,7 @@
 namespace rtos  = etl::experimental::freertos;
 namespace stm32 = etl::experimental::hardware::stm32;
 
+namespace {
 template <typename LoopType = rtos::forever>
 struct example_task {
     auto run() -> void
@@ -32,7 +33,6 @@ struct example_task {
     }
 };
 
-namespace {
 example_task<rtos::once> task{};
 } // namespace
 

@@ -27,7 +27,7 @@ constexpr auto vector_abs_sum(InVec v, Scalar init) noexcept -> Scalar
 
 /// \ingroup linalg
 template <in_vector InVec>
-constexpr auto vector_abs_sum(InVec v) noexcept -> typename InVec::value_type
+constexpr auto vector_abs_sum(InVec v) noexcept -> InVec::value_type
 {
     return vector_abs_sum(v, typename InVec::value_type{});
 }

@@ -66,7 +66,7 @@ static constexpr auto test() -> bool
     }
 
     {
-        auto rng = [i = T{127}]() mutable { return T{i--}; };
+        auto rng = [i = T{127}] mutable { return T{i--}; };
         auto vec = etl::static_vector<T, 8>{};
         etl::generate_n(etl::back_inserter(vec), 4, rng);
         auto sp = etl::span<T>{etl::begin(vec), etl::size(vec)};
@@ -84,7 +84,7 @@ static constexpr auto test() -> bool
 
     {
         auto vec = etl::static_vector<T, 6>{};
-        etl::generate_n(etl::back_inserter(vec), 4, []() { return T{42}; });
+        etl::generate_n(etl::back_inserter(vec), 4, [] { return T{42}; });
         auto sp = etl::span<T>{etl::begin(vec), etl::size(vec)};
 
         CHECK(sp.size_bytes() == 4 * sizeof(T));

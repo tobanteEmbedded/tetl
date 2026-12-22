@@ -18,7 +18,7 @@ struct add_const {
 /// \relates add_const
 /// \ingroup type_traits
 template <typename T>
-using add_const_t = typename add_const<T>::type;
+using add_const_t = add_const<T>::type;
 
 } // namespace etl
 

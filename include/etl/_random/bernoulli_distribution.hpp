@@ -97,7 +97,7 @@ struct bernoulli_distribution {
     [[nodiscard]] constexpr auto operator()(URBG& g, param_type const& parm) noexcept(noexcept(g())) -> result_type
     {
         constexpr auto digits  = static_cast<size_t>(numeric_limits<double>::digits);
-        constexpr auto bits    = ~size_t{0};
+        constexpr auto bits    = ~0zu;
         constexpr auto minBits = digits < bits ? digits : bits;
         static_assert(minBits <= 64);
 

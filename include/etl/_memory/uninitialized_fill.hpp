@@ -20,7 +20,7 @@ constexpr auto uninitialized_fill(ForwardIt first, ForwardIt last, T const& valu
             etl::construct_at(current, value);
         }
     } catch (...) {
-        using ValueType = typename etl::iterator_traits<ForwardIt>::value_type;
+        using ValueType = etl::iterator_traits<ForwardIt>::value_type;
         for (; first != current; ++first) {
             first->~ValueType();
         }

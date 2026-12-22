@@ -272,7 +272,12 @@ auto test_non_trivial() -> bool
 
 auto main() -> int
 {
+    // TODO: MSVC constexpr complains about a double destruction
+#if defined(TETL_COMPILER_MSVC)
+    CHECK(test_cx());
+#else
     STATIC_CHECK(test_cx());
+#endif
     CHECK(test_non_trivial());
     return 0;
 }

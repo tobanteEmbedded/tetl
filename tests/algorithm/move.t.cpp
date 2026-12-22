@@ -11,6 +11,7 @@ import etl;
     #include <etl/iterator.hpp>
 #endif
 
+namespace {
 template <typename T>
 struct S {
     constexpr S(T d = T(0))
@@ -48,6 +49,7 @@ struct S {
     bool copy = false;
     bool move = false;
 };
+} // namespace
 
 template <typename T>
 static constexpr auto test() -> bool

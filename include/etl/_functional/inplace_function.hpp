@@ -50,12 +50,14 @@ struct inplace_func_vtable {
     destructor_ptr_t const destructor_ptr;
 
     explicit constexpr inplace_func_vtable()
-        : invoke_ptr{[](storage_ptr_t /*p*/, Args&&... /*args*/) -> R {
-            etl::raise<etl::bad_function_call>("empty inplace_func_vtable");
-        }}
-        , copy_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void {}}
-        , relocate_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void {}}
-        , destructor_ptr{[](storage_ptr_t /*p*/) -> void {}}
+        : invoke_ptr{
+              [](storage_ptr_t /*p*/, Args&&... /*args*/) -> R {
+                  etl::raise<etl::bad_function_call>("empty inplace_func_vtable");
+              },
+          }
+        , copy_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void { }}
+        , relocate_ptr{[](storage_ptr_t /*p*/, storage_ptr_t /*p*/) -> void { }}
+        , destructor_ptr{[](storage_ptr_t /*p*/) -> void { }}
     {
     }
 
@@ -63,14 +65,14 @@ struct inplace_func_vtable {
     explicit constexpr inplace_func_vtable(wrapper<C> /*ignore*/)
         : invoke_ptr{[](storage_ptr_t storagePtr, Args&&... args) -> R {
             return (*static_cast<C*>(storagePtr))(static_cast<Args&&>(args)...);
-        }}
+        },}
         , copy_ptr{[](storage_ptr_t dstPtr, storage_ptr_t srcPtr) -> void {
             ::new (dstPtr) C{(*static_cast<C*>(srcPtr))};
-        }}
+        },}
         , relocate_ptr{[](storage_ptr_t dstPtr, storage_ptr_t srcPtr) -> void {
             ::new (dstPtr) C{etl::move(*static_cast<C*>(srcPtr))};
             static_cast<C*>(srcPtr)->~C();
-        }}
+        },}
         , destructor_ptr{[](storage_ptr_t srcPtr) -> void { static_cast<C*>(srcPtr)->~C(); }}
     {
     }
@@ -232,11 +234,7 @@ public:
     }
 
 private:
-    inplace_function(
-        vtable_ptr_t vtable,
-        typename vtable_t::process_ptr_t process,
-        typename vtable_t::storage_ptr_t storage
-    )
+    inplace_function(vtable_ptr_t vtable, vtable_t::process_ptr_t process, vtable_t::storage_ptr_t storage)
         : _vtable{vtable}
     {
         process(etl::addressof(_storage), storage);

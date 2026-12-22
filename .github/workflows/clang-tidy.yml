@@ -16,14 +16,14 @@ concurrency:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         cxx: [23, 26]
       fail-fast: false
     steps:
       - name: Check out code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Update
         run: sudo apt update -y
@@ -32,7 +32,7 @@ jobs:
         run: |
           wget https://apt.llvm.org/llvm.sh
           chmod +x llvm.sh
-          sudo ./llvm.sh 21 all
+          sudo ./llvm.sh 23 all
 
       - name: CMake configure
         run: >
@@ -40,17 +40,18 @@ jobs:
           -G "Unix Makefiles"
           -B build
           -D CMAKE_BUILD_TYPE=Debug
-          -D CMAKE_C_COMPILER="clang-21"
-          -D CMAKE_CXX_COMPILER="clang++-21"
+          -D CMAKE_C_COMPILER="clang-23"
+          -D CMAKE_CXX_COMPILER="clang++-23"
           -D CMAKE_CXX_STANDARD="${{ matrix.cxx }}"
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
           -D CMAKE_EXPORT_COMPILE_COMMANDS=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: Clang-Tidy check
         run: >
-          run-clang-tidy-21
-          -clang-tidy-binary clang-tidy-21
-          -clang-apply-replacements-binary clang-apply-replacements-21
+          run-clang-tidy-23
+          -clang-tidy-binary clang-tidy-23
+          -clang-apply-replacements-binary clang-apply-replacements-23
           -header-filter=$(realpath .)
           -quiet
           -j $(nproc)

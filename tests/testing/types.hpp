@@ -7,22 +7,22 @@
 enum Enum {
     efoo,
     ebar,
-    ebaz
+    ebaz,
 };
 
 enum EnumWithType : long {
     ewt1,
-    ewt2
+    ewt2,
 };
 
 enum struct ScopedEnum {
     foo,
     bar,
-    baz
+    baz,
 };
 enum struct ScopedEnumWithType : long {
     v1,
-    v2
+    v2,
 };
 
 struct EmptyClass { };
@@ -32,8 +32,7 @@ struct DummyClass {
     float f; // NOLINT
 };
 
-union EmptyUnion {
-};
+union EmptyUnion { };
 
 union DummyUnion {
     int i;   // NOLINT

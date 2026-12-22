@@ -16,60 +16,62 @@ jobs:
   build:
     strategy:
       matrix:
-        config:
+        compiler:
           [
-            { cc: gcc-12, cxx: g++-12 },
-            { cc: gcc-13, cxx: g++-13 },
-            { cc: gcc-14, cxx: g++-14 },
-            { cc: clang-17, cxx: clang++-17 },
-            { cc: clang-18, cxx: clang++-18 },
-            { cc: clang-19, cxx: clang++-19 },
-            { cc: clang-20, cxx: clang++-20 },
-            { cc: clang-21, cxx: clang++-21 },
+            { version: 12, cc: gcc-12, cxx: g++-12 },
+            { version: 13, cc: gcc-13, cxx: g++-13 },
+            { version: 14, cc: gcc-14, cxx: g++-14 },
+            { version: 15, cc: gcc-15, cxx: g++-15 },
+            { version: 16, cc: gcc-16, cxx: g++-16 },
+            { version: 17, cc: clang-17, cxx: clang++-17 },
+            { version: 18, cc: clang-18, cxx: clang++-18 },
+            { version: 19, cc: clang-19, cxx: clang++-19 },
+            { version: 20, cc: clang-20, cxx: clang++-20 },
+            { version: 21, cc: clang-21, cxx: clang++-21 },
+            { version: 22, cc: clang-22, cxx: clang++-22 },
+            { version: 23, cc: clang-23, cxx: clang++-23 },
           ]
         cxx_std: [23]
       fail-fast: false
     runs-on: ubuntu-24.04
-    name: ${{ matrix.config.cc }} (C++${{ matrix.cxx_std }})
+    name: ${{ matrix.compiler.cc }} (C++${{ matrix.cxx_std }})
     steps:
       - name: Check out code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Update APT
         run: sudo apt update -y
 
-      - name: Install clang-19
-        if: matrix.config.cc == 'clang-19'
-        run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 19 all
+      - name: Install mold linker
+        run: sudo apt install -y mold
 
-      - name: Install clang-20
-        if: matrix.config.cc == 'clang-20'
-        run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 20 all
+      - name: Install GCC
+        if: contains(matrix.compiler.cc, 'gcc')
+        uses: egor-tensin/setup-gcc@v2
+        with:
+          version: ${{ matrix.compiler.version }}
+          platform: x64
 
-      - name: Install clang-21
-        if: matrix.config.cc == 'clang-21'
-        run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 21 all
+      - name: Install Clang
+        if: contains(matrix.compiler.cc, 'clang')
+        uses: egor-tensin/setup-clang@v2
+        with:
+          version: ${{ matrix.compiler.version }}
+          platform: x64
 
       - name: CMake configure
         run: >
-          cmake -S .
+          cmake
+          -S .
           -B build
           -G "Ninja Multi-Config"
-          -D CMAKE_C_COMPILER=${{ matrix.config.cc }}
-          -D CMAKE_CXX_COMPILER=${{ matrix.config.cxx }}
+          -D CMAKE_LINKER_TYPE="MOLD"
+          -D CMAKE_C_COMPILER=${{ matrix.compiler.cc }}
+          -D CMAKE_CXX_COMPILER=${{ matrix.compiler.cxx }}
           -D CMAKE_CXX_STANDARD=${{ matrix.cxx_std }}
-          -D CMAKE_CXX_FLAGS="-g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined"
-          -D CMAKE_EXE_LINKER_FLAGS="-g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined"
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
+          -D TETL_BUILD_CONTRACT_CHECKS_SAFE=ON
 
       - name: CMake build -- Debug
         run: cmake --build build --config Debug

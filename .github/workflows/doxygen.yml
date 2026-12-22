@@ -15,10 +15,10 @@ concurrency:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install build tools
         run: sudo apt install -y bison flex clang doxygen
@@ -32,6 +32,7 @@ jobs:
           -D CMAKE_BUILD_TYPE=Debug
           -D CMAKE_C_COMPILER=clang
           -D CMAKE_CXX_COMPILER=clang++
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: Generate HTML documentation
         run: doxygen Doxyfile

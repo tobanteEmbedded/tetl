@@ -232,7 +232,7 @@ constexpr auto test_all() -> bool
 
     CHECK(test_type<float>());
 
-    // TODO: break constexpr limits on clang
+    // TODO: Breaks constexpr limits on clang. Last tested on clang++-23
     // CHECK(test_type<double>());
     // CHECK(test_type<long double>());
 

@@ -28,9 +28,5 @@ using etl::ranges::destroy_at;
 
 // Non-standard extensions
 using etl::monotonic_allocator;
-using etl::pointer_int_pair;
-using etl::pointer_int_pair_info;
-using etl::pointer_like_traits;
-using etl::small_ptr;
 
 } // namespace etl

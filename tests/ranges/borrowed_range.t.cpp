@@ -13,14 +13,16 @@ import etl;
     #include <etl/type_traits.hpp>
 #endif
 
+namespace {
 template <typename T, etl::size_t N>
 struct MyRange : etl::array<T, N> { };
 
 template <typename T, etl::size_t N>
-inline constexpr bool etl::ranges::enable_borrowed_range<MyRange<T, N>> = false;
+struct MyBorrowedRange : etl::span<T, N> { };
+} // namespace
 
 template <typename T, etl::size_t N>
-struct MyBorrowedRange : etl::span<T, N> { };
+inline constexpr bool etl::ranges::enable_borrowed_range<MyRange<T, N>> = false;
 
 template <typename T, etl::size_t N>
 inline constexpr bool etl::ranges::enable_borrowed_range<MyBorrowedRange<T, N>> = true;

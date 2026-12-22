@@ -26,11 +26,11 @@ struct iterator_traits_impl<
         typename Iter::reference
     >
 > {
-    using iterator_category = typename Iter::iterator_category;
-    using value_type        = typename Iter::value_type;
-    using difference_type   = typename Iter::difference_type;
-    using pointer           = typename Iter::pointer;
-    using reference         = typename Iter::reference;
+    using iterator_category = Iter::iterator_category;
+    using value_type        = Iter::value_type;
+    using difference_type   = Iter::difference_type;
+    using pointer           = Iter::pointer;
+    using reference         = Iter::reference;
 };
 
 } // namespace detail

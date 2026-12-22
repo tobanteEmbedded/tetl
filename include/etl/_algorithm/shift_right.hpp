@@ -10,6 +10,7 @@
 #include <etl/_iterator/iterator_traits.hpp>
 #include <etl/_iterator/next.hpp>
 #include <etl/_iterator/prev.hpp>
+#include <etl/_type_traits/is_default_constructible.hpp>
 
 namespace etl {
 
@@ -33,7 +34,11 @@ constexpr auto shift_right(BidiIt first, BidiIt last, typename etl::iterator_tra
 {
     // The standard only checks for n == 0. n < 0 would be undefined behavior.
     // This implementation does nothing if n < 0.
-    if (n <= 0 or n >= etl::distance(first, last)) {
+    if (n <= 0) {
+        return first;
+    }
+
+    if (n >= etl::distance(first, last)) {
         return last;
     }
 
@@ -45,7 +50,7 @@ constexpr auto shift_right(BidiIt first, BidiIt last, typename etl::iterator_tra
 
     // Elements outside the new range should be left in a valid but unspecified state.
     // If the value type has a default constructor we do a little cleanup.
-    using value_type = typename etl::iterator_traits<BidiIt>::value_type;
+    using value_type = etl::iterator_traits<BidiIt>::value_type;
     if constexpr (is_default_constructible_v<value_type>) {
         for (; dest != first; --dest) {
             *dest = value_type{};

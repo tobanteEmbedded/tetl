@@ -14,9 +14,9 @@ namespace etl {
 /// \details https://en.cppreference.com/w/cpp/iterator/distance
 /// \ingroup iterator
 template <typename It>
-constexpr auto distance(It first, It last) -> typename iterator_traits<It>::difference_type
+constexpr auto distance(It first, It last) -> iterator_traits<It>::difference_type
 {
-    using category = typename iterator_traits<It>::iterator_category;
+    using category = iterator_traits<It>::iterator_category;
     static_assert(is_base_of_v<input_iterator_tag, category>);
 
     if constexpr (is_base_of_v<random_access_iterator_tag, category>) {

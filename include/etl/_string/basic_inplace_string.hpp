@@ -44,8 +44,6 @@ struct basic_inplace_string {
     static constexpr bool string_view_like
         = is_convertible_v<T const&, basic_string_view<Char, Traits>> and not is_convertible_v<T const&, Char const*>;
 
-    using internal_size_t = etl::smallest_size_t<Capacity>;
-
 public:
     using value_type             = Char;
     using size_type              = etl::size_t;
@@ -1390,7 +1388,7 @@ private:
 
         [[nodiscard]] constexpr auto get_size() const noexcept
         {
-            return Capacity - size_type(_buffer[Capacity]);
+            return Capacity - static_cast<size_t>(_buffer[Capacity]);
         }
 
         constexpr auto set_size(size_t size) noexcept
@@ -1417,7 +1415,7 @@ private:
 
         [[nodiscard]] constexpr auto get_size() const noexcept
         {
-            return size_t(_size);
+            return static_cast<size_t>(_size);
         }
 
         constexpr auto set_size(size_t size) noexcept
@@ -1426,6 +1424,8 @@ private:
         }
 
     private:
+        using internal_size_t = etl::smallest_size_t<Capacity>;
+
         internal_size_t _size{};
         etl::array<Char, Capacity + 1> _buffer{};
     };
@@ -1742,10 +1742,10 @@ constexpr auto swap(
 
 /// \brief Erases all elements that compare equal to value from the container.
 template <typename Char, typename Traits, etl::size_t Capacity, typename U>
-constexpr auto erase(basic_inplace_string<Char, Capacity, Traits>& c, U const& value) noexcept ->
-    typename basic_inplace_string<Char, Capacity, Traits>::size_type
+constexpr auto erase(basic_inplace_string<Char, Capacity, Traits>& c, U const& value) noexcept
+    -> basic_inplace_string<Char, Capacity, Traits>::size_type
 {
-    using return_type = typename basic_inplace_string<Char, Capacity, Traits>::size_type;
+    using return_type = basic_inplace_string<Char, Capacity, Traits>::size_type;
 
     auto it = etl::remove(begin(c), end(c), value);
     auto r  = etl::distance(it, end(c));
@@ -1756,10 +1756,10 @@ constexpr auto erase(basic_inplace_string<Char, Capacity, Traits>& c, U const& v
 /// \brief Erases all elements that satisfy the predicate pred from the
 /// container.
 template <typename Char, typename Traits, etl::size_t Capacity, typename Predicate>
-constexpr auto erase_if(basic_inplace_string<Char, Capacity, Traits>& c, Predicate pred) noexcept ->
-    typename basic_inplace_string<Char, Capacity, Traits>::size_type
+constexpr auto erase_if(basic_inplace_string<Char, Capacity, Traits>& c, Predicate pred) noexcept
+    -> basic_inplace_string<Char, Capacity, Traits>::size_type
 {
-    using return_type = typename basic_inplace_string<Char, Capacity, Traits>::size_type;
+    using return_type = basic_inplace_string<Char, Capacity, Traits>::size_type;
 
     auto it = etl::remove_if(begin(c), end(c), pred);
     auto r  = etl::distance(it, end(c));

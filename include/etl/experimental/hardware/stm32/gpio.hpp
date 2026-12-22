@@ -80,15 +80,15 @@ inline auto port::read(pin_number const pin) noexcept -> pin_state
 inline auto port::write(pin_number const pin, pin_state const state) noexcept -> void
 {
     if (state == pin_state::reset) {
-        _memory.bit_set_reset = (1U << val(pin));
+        _memory.bit_set_reset = (uint32_t{1} << val(pin));
         return;
     }
-    _memory.bit_set_reset = (1U << (val(pin) + 16U));
+    _memory.bit_set_reset = (uint32_t{1} << (val(pin) + uint32_t{16}));
 }
 
 inline auto port::toggle_pin(pin_number const pin) noexcept -> void
 {
-    _memory.output_data = _memory.output_data ^ (1U << val(pin));
+    _memory.output_data = _memory.output_data ^ (uint32_t{1} << val(pin));
 }
 
 inline auto port::place_at(void* addr) -> port&

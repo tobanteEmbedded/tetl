@@ -16,12 +16,12 @@ template <typename T>
 static constexpr auto test() -> bool
 {
     enum E : T {
-        foobar
+        foobar,
     };
     enum struct SE : T {
         a,
         b,
-        c
+        c,
     };
 
     CHECK_TRAIT_TYPE_CV(underlying_type, E, T);

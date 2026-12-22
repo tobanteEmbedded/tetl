@@ -25,7 +25,7 @@ static constexpr auto test() -> bool
     str = str + u8"tes";
     CHECK(str == u8"tes");
 
-    str = str + char8_t('t');
+    str = str + static_cast<char8_t>('t');
     CHECK(str == u8"test");
 
     str = str + String{u8"_foo"};
@@ -34,7 +34,7 @@ static constexpr auto test() -> bool
     str = u8"__" + str;
     CHECK(str == u8"__test_foo");
 
-    str = char8_t('a') + str;
+    str = static_cast<char8_t>('a') + str;
     CHECK(str == u8"a__test_foo"_sv);
 
     auto view = etl::u8string_view{str};

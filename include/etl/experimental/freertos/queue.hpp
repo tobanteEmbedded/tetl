@@ -65,7 +65,7 @@ private:
 
 template <typename T, etl::uint32_t Size>
 inline queue<T, Size>::queue()
-    : _handle{[]() { return xQueueCreate(Size, sizeof(T)); }()}
+    : _handle{[] { return xQueueCreate(Size, sizeof(T)); }()}
 {
 }
 

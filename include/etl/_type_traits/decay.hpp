@@ -34,7 +34,7 @@ public:
 
 /// \ingroup type_traits
 template <typename T>
-using decay_t = typename etl::decay<T>::type;
+using decay_t = etl::decay<T>::type;
 
 } // namespace etl
 

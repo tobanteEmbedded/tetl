@@ -22,7 +22,7 @@ struct unwrap_refwrapper<reference_wrapper<T>> {
 };
 
 template <typename T>
-using unwrap_decay_t = typename unwrap_refwrapper<decay_t<T>>::type;
+using unwrap_decay_t = unwrap_refwrapper<decay_t<T>>::type;
 
 } // namespace detail
 

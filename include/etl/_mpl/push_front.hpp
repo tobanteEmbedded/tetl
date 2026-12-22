@@ -20,7 +20,7 @@ struct push_front<T, list<Ts...>> {
 };
 
 template <typename T, typename List>
-using push_front_t = typename push_front<T, List>::type;
+using push_front_t = push_front<T, List>::type;
 
 /// @}
 

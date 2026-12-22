@@ -6,6 +6,7 @@
 
 #include <etl/_chrono/duration.hpp>
 #include <etl/_chrono/duration_cast.hpp>
+#include <etl/_chrono/time_point.hpp>
 #include <etl/_cstdint/int_t.hpp>
 #include <etl/_ctime/time_t.hpp>
 #include <etl/_ratio/ratio.hpp>

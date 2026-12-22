@@ -12,7 +12,7 @@ namespace etl::linalg {
 template <typename Scalar, inout_object InOutObj>
 constexpr auto scale(Scalar alpha, InOutObj x) -> void
 {
-    using index_type = typename InOutObj::index_type;
+    using index_type = InOutObj::index_type;
 
     if constexpr (InOutObj::rank() == 1) {
         for (index_type i{0}; i < x.extent(0); ++i) {

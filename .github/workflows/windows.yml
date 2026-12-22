@@ -16,7 +16,7 @@ jobs:
   build:
     strategy:
       matrix:
-        image: [windows-2022]
+        image: [windows-2025]
         compiler: ["Visual Studio", "ClangCL", "clang"]
         cxx: [23]
       fail-fast: false
@@ -24,7 +24,7 @@ jobs:
     runs-on: ${{ matrix.image }}
     steps:
       - name: Check out code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install OpenCppCoverage
         run: |
@@ -49,6 +49,7 @@ jobs:
           -G "Ninja Multi-Config"
           -D CMAKE_CXX_STANDARD=${{ matrix.cxx }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
           -D TETL_BUILD_CONTRACT_CHECKS=OFF
 
       - name: Configure
@@ -56,10 +57,11 @@ jobs:
         run: >
           cmake -S .
           -B build
-          -G "Visual Studio 17 2022"
+          -G "Visual Studio 18 2026"
           -T ClangCL
           -D CMAKE_CXX_STANDARD=${{ matrix.cxx }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: Configure
         if: matrix.compiler == 'clang'
@@ -71,26 +73,27 @@ jobs:
           -D CMAKE_CXX_COMPILER=clang++
           -D CMAKE_CXX_STANDARD=${{ matrix.cxx }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: Build -- Debug
-        run: cmake --build build --config Debug --parallel 2
+        run: cmake --build build --config Debug --parallel
 
       - name: Test -- Debug
         if: matrix.compiler != 'Visual Studio'
-        run: ctest --test-dir build -C Debug --output-on-failure
+        run: ctest --test-dir build -C Debug --output-on-failure --parallel
 
       - name: Test -- Coverage
         if: matrix.compiler == 'Visual Studio'
         working-directory: ./build
-        run: OpenCppCoverage --export_type cobertura:coverage.xml --cover_children -- ctest -C Debug --output-on-failure
+        run: OpenCppCoverage --export_type cobertura:coverage.xml --cover_children -- ctest -C Debug --output-on-failure --parallel
 
       - name: Build -- Release
-        run: cmake --build build --config Release --parallel 2
+        run: cmake --build build --config Release --parallel
 
       - name: Test -- Release
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: ctest --test-dir build -C Release --output-on-failure --parallel
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         if: matrix.compiler == 'Visual Studio'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

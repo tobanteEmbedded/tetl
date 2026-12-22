@@ -90,8 +90,8 @@ template <typename String>
         auto str = string();
         str.append(4, 'a');
 
-        CHECK(str.size() == etl::size_t(4));
-        CHECK(str.length() == etl::size_t(4));
+        CHECK(str.size() == 4zu);
+        CHECK(str.length() == 4zu);
         CHECK(str[0] == 'a');
         CHECK(str[1] == 'a');
         CHECK(str[2] == 'a');
@@ -107,8 +107,8 @@ template <typename String>
 
         CHECK(str.empty() == false);
         CHECK(str.capacity() == str.max_size());
-        CHECK(str.size() == etl::size_t(4));
-        CHECK(str.length() == etl::size_t(4));
+        CHECK(str.size() == 4zu);
+        CHECK(str.length() == 4zu);
         CHECK(str[0] == 'C');
         CHECK(str[1] == '-');
         CHECK(str[2] == 's');
@@ -505,7 +505,7 @@ template <typename String>
         str.clear();
         CHECK(str.capacity() == str.max_size());
         CHECK(str.empty() == true);
-        CHECK(str.size() == etl::size_t(0));
+        CHECK(str.size() == 0zu);
     }
 
     {

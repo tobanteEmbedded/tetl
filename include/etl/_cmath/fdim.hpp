@@ -7,6 +7,7 @@
 #include <etl/_config/all.hpp>
 
 #include <etl/_cmath/fmax.hpp>
+#include <etl/_concepts/same_as.hpp>
 #include <etl/_type_traits/is_constant_evaluated.hpp>
 
 namespace etl {

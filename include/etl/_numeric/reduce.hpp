@@ -32,8 +32,7 @@ template <typename InputIter, typename T>
 /// \details https://en.cppreference.com/w/cpp/algorithm/reduce
 /// \ingroup numeric
 template <typename InputIter>
-[[nodiscard]] constexpr auto reduce(InputIter first, InputIter last) ->
-    typename etl::iterator_traits<InputIter>::value_type
+[[nodiscard]] constexpr auto reduce(InputIter first, InputIter last) -> etl::iterator_traits<InputIter>::value_type
 {
     auto init = typename etl::iterator_traits<InputIter>::value_type{};
     return reduce(first, last, init);

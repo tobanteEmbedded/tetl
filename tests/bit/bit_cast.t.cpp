@@ -15,8 +15,8 @@ namespace {
 template <typename T, typename U>
 constexpr auto test() -> bool
 {
-    CHECK_NOEXCEPT(etl::bit_cast<U>(T(42)));
-    CHECK_SAME_TYPE(decltype(etl::bit_cast<U>(T(42))), U);
+    CHECK_NOEXCEPT(etl::bit_cast<U>(T(0)));
+    CHECK_SAME_TYPE(decltype(etl::bit_cast<U>(T(0))), U);
 
     auto original = T{42};
     auto other    = etl::bit_cast<U>(original);
@@ -41,12 +41,12 @@ constexpr auto test_all() -> bool
     CHECK(test<etl::uint32_t, float>());
     CHECK(test<etl::int32_t, float>());
 
-#if not defined(TETL_WORKAROUND_AVR_BROKEN_TESTS)
-    CHECK(test<double, etl::uint64_t>());
-    CHECK(test<double, etl::int64_t>());
-    CHECK(test<etl::uint64_t, double>());
-    CHECK(test<etl::int64_t, double>());
-#endif
+    if constexpr (sizeof(double) == 8) {
+        CHECK(test<double, etl::uint64_t>());
+        CHECK(test<double, etl::int64_t>());
+        CHECK(test<etl::uint64_t, double>());
+        CHECK(test<etl::int64_t, double>());
+    }
 
     return true;
 }

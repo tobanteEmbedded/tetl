@@ -91,7 +91,7 @@ struct tuple_storage<etl::index_sequence<Idx...>, Ts...> : tuple_leaf<Idx, Ts>..
 
     // No. 3
     template <typename... Us>
-        requires((is_constructible_v<Ts, Us &&> and ...) and (sizeof...(Ts) > 0) and (sizeof...(Ts) == sizeof...(Us)))
+        requires((is_constructible_v<Ts, Us&&> and ...) and (sizeof...(Ts) > 0) and (sizeof...(Ts) == sizeof...(Us)))
     explicit(not(is_convertible_v<Us&&, Ts> and ...)) constexpr tuple_storage(Us&&... args)
         : tuple_leaf<Idx, Ts>(etl::forward<Us>(args))...
     {
@@ -128,7 +128,7 @@ struct tuple {
 
     // No. 3
     template <typename... Us>
-        requires((is_constructible_v<Ts, Us &&> and ...) and (sizeof...(Ts) > 0) and (sizeof...(Ts) == sizeof...(Us)))
+        requires((is_constructible_v<Ts, Us&&> and ...) and (sizeof...(Ts) > 0) and (sizeof...(Ts) == sizeof...(Us)))
     explicit(not(is_convertible_v<Us&&, Ts> and ...)) constexpr tuple(Us&&... args)
         : _storage(etl::forward<Us>(args)...)
     {

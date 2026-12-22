@@ -28,8 +28,7 @@ struct D {
     virtual ~D() = default;
 };
 
-union E {
-};
+union E { };
 
 struct IsPolymorphic_A {
     int m;

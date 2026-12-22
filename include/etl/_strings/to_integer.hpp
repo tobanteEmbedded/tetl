@@ -19,66 +19,10 @@
 
 namespace etl::strings {
 
-namespace detail {
-
-template <integral Int>
-struct nop_overflow_checker {
-    explicit constexpr nop_overflow_checker(Int /*base*/) noexcept { }
-
-    [[nodiscard]] constexpr auto operator()(Int /*value*/, Int /*digit*/) const noexcept -> bool
-    {
-        return false;
-    }
-};
-
-template <integral Int>
-struct unsigned_overflow_checker {
-    explicit constexpr unsigned_overflow_checker(Int base) noexcept
-        : _maxDivBase{static_cast<Int>(numeric_limits<Int>::max() / base)}
-        , _maxModBase{static_cast<Int>(numeric_limits<Int>::max() % base)}
-    {
-    }
-
-    [[nodiscard]] constexpr auto operator()(Int value, Int digit) const noexcept -> bool
-    {
-        return value > _maxDivBase or (value == _maxDivBase and digit > _maxModBase);
-    }
-
-private:
-    Int _maxDivBase;
-    Int _maxModBase;
-};
-
-template <integral Int>
-struct signed_overflow_checker {
-    explicit constexpr signed_overflow_checker(Int base) noexcept
-        : _minDivBase{static_cast<Int>(numeric_limits<Int>::min() / base)}
-        , _minModBase{abs(static_cast<Int>(numeric_limits<Int>::min() % base))}
-    {
-    }
-
-    [[nodiscard]] constexpr auto operator()(Int value, Int digit) const noexcept -> bool
-    {
-        return value < _minDivBase or (value == _minDivBase and digit > _minModBase);
-    }
-
-private:
-    Int _minDivBase;
-    Int _minModBase;
-};
-
-template <integral Int, bool Check>
-using overflow_checker = conditional_t<
-    Check,
-    conditional_t<signed_integral<Int>, signed_overflow_checker<Int>, unsigned_overflow_checker<Int>>,
-    nop_overflow_checker<Int>
->;
-
-} // namespace detail
-
 struct to_integer_options {
-    bool skip_whitespace = true;
-    bool check_overflow  = true;
+    bool skip_leading_whitespace           = true;
+    bool check_overflow                    = true;
+    bool match_rest_of_pattern_on_overflow = true;
 };
 
 enum struct to_integer_error : unsigned char {
@@ -94,13 +38,95 @@ struct to_integer_result {
     Int value{};
 };
 
-template <integral Int, to_integer_options Options = to_integer_options{}>
-[[nodiscard]] constexpr auto to_integer(string_view str, Int base = Int(10)) noexcept -> to_integer_result<Int>
-{
-    auto const length        = str.size();
-    auto const wouldOverflow = detail::overflow_checker<Int, Options.check_overflow>{base};
+template <integral Int, to_integer_options Options>
+struct to_integer_t {
+    [[nodiscard]] constexpr auto operator()(string_view str, Int base = Int{10}) const -> to_integer_result<Int>
+    {
+        auto const length        = str.size();
+        auto const wouldOverflow = overflow_checker<Options.check_overflow>{base};
 
-    auto const parseDigit = [](int ch) -> Int {
+        // empty or only whitespace
+        auto pos = parse_whitespace(str);
+        if (pos == length) {
+            return invalid_input_error(str.data());
+        }
+
+        // optional minus for signed types
+        [[maybe_unused]] auto positive = true;
+        if constexpr (signed_integral<Int>) {
+            if (str[pos] == '-') {
+                positive = false;
+                if (++pos == length) {
+                    // minus "-" was last character in string
+                    return invalid_input_error(str.data());
+                }
+            }
+        }
+
+        // first digit
+        auto value = [&] {
+            auto const digit = parse_digit(static_cast<int>(str[pos++]));
+            if constexpr (signed_integral<Int>) {
+                return static_cast<Int>(-digit);
+            } else {
+                return digit;
+            }
+        }();
+
+        if (etl::abs(value) >= base) {
+            return invalid_input_error(str.data());
+        }
+
+        // loop over rest of digits
+        for (; pos != length; ++pos) {
+            auto const digit = parse_digit(static_cast<int>(str[pos]));
+            if (digit >= base) {
+                break;
+            }
+
+            if (wouldOverflow(value, digit)) {
+                return overflow_error<true>(str, pos, base);
+            }
+
+            if constexpr (signed_integral<Int>) {
+                value = static_cast<Int>(value * base - digit);
+            } else {
+                value = static_cast<Int>(value * base + digit);
+            }
+        }
+
+        if constexpr (signed_integral<Int>) {
+            if (positive) {
+                if (value == numeric_limits<Int>::min()) {
+                    return overflow_error<false>(str, pos, base);
+                }
+                value *= Int{-1};
+            }
+        }
+
+        auto const end = etl::next(str.data(), static_cast<etl::ptrdiff_t>(pos));
+        return {
+            .end   = end,
+            .error = to_integer_error::none,
+            .value = value,
+        };
+    }
+
+private:
+    [[nodiscard]] static constexpr auto parse_whitespace(string_view str) -> size_t
+    {
+        auto pos          = 0zu;
+        auto const length = str.size();
+        if constexpr (Options.skip_leading_whitespace) {
+            while (pos != length and static_cast<bool>(etl::isspace(static_cast<int>(str[pos])))) {
+                ++pos;
+            }
+        }
+        return pos;
+    }
+
+    [[nodiscard]] static constexpr auto parse_digit(int ch) -> Int
+    {
         if (etl::isdigit(ch) != 0) {
             return static_cast<Int>(ch - int{'0'});
         }
@@ -108,19 +134,22 @@ template <integral Int, to_integer_options Options = to_integer_options{}>
             return static_cast<Int>(static_cast<Int>(etl::tolower(ch)) - Int{'a'} + Int{10});
         }
         return etl::numeric_limits<Int>::max(); // always greater than base
-    };
+    }
 
-    auto const invalidInputError = [end = str.data()] {
+    [[nodiscard]] static constexpr auto invalid_input_error(char const* end)
+    {
         return to_integer_result<Int>{
             .end   = end,
             .error = to_integer_error::invalid_input,
         };
-    };
+    }
 
-    auto const overflowError = [&]<bool MatchRestOfPattern>(auto pos, bool_constant<MatchRestOfPattern> /*bc*/) {
-        if constexpr (MatchRestOfPattern) {
-            for (; pos != length; ++pos) {
-                auto const digit = parseDigit(static_cast<int>(str[pos]));
+    template <bool MatchRestOfPattern>
+    [[nodiscard]] static constexpr auto overflow_error(string_view str, auto pos, Int base)
+    {
+        if constexpr (MatchRestOfPattern and Options.match_rest_of_pattern_on_overflow) {
+            for (; pos != str.size(); ++pos) {
+                auto const digit = parse_digit(static_cast<int>(str[pos]));
                 if (digit >= base) {
                     break;
                 }
@@ -130,77 +159,61 @@ template <integral Int, to_integer_options Options = to_integer_options{}>
             .end   = etl::next(str.data(), static_cast<etl::ptrdiff_t>(pos)),
             .error = to_integer_error::overflow,
         };
+    }
+
+    struct nop_overflow_checker {
+        explicit constexpr nop_overflow_checker(Int /*base*/) noexcept { }
+
+        [[nodiscard]] constexpr auto operator()(Int /*value*/, Int /*digit*/) const noexcept -> bool
+        {
+            return false;
+        }
     };
 
-    auto pos = size_t{};
-    if constexpr (Options.skip_whitespace) {
-        while (pos != length and etl::isspace(static_cast<int>(str[pos]))) {
-            ++pos;
-        }
-    }
-
-    // empty or only whitespace
-    if (pos == length) {
-        return invalidInputError();
-    }
-
-    // optional minus for signed types
-    [[maybe_unused]] auto positive = true;
-    if constexpr (signed_integral<Int>) {
-        if (str[pos] == '-') {
-            positive = false;
-            if (++pos == length) {
-                // minus "-" was last character in string
-                return invalidInputError();
-            }
-        }
-    }
-
-    // first digit
-    auto value = [&] {
-        auto const ch    = static_cast<int>(str[pos++]);
-        auto const digit = static_cast<Int>(parseDigit(ch));
-        if constexpr (signed_integral<Int>) {
-            return static_cast<Int>(-digit);
-        } else {
-            return digit;
-        }
-    }();
-
-    if (etl::abs(value) >= base) {
-        return invalidInputError();
-    }
-
-    // loop over rest of digits
-    for (; pos != length; ++pos) {
-        auto const digit = parseDigit(static_cast<int>(str[pos]));
-        if (digit >= base) {
-            break;
+    struct unsigned_overflow_checker {
+        explicit constexpr unsigned_overflow_checker(Int base) noexcept
+            : _maxDivBase{static_cast<Int>(numeric_limits<Int>::max() / base)}
+            , _maxModBase{static_cast<Int>(numeric_limits<Int>::max() % base)}
+        {
         }
 
-        if (wouldOverflow(value, digit)) {
-            return overflowError(pos, etl::true_type{});
+        [[nodiscard]] constexpr auto operator()(Int value, Int digit) const noexcept -> bool
+        {
+            return value > _maxDivBase or (value == _maxDivBase and digit > _maxModBase);
         }
 
-        if constexpr (signed_integral<Int>) {
-            value = static_cast<Int>(value * base - digit);
-        } else {
-            value = static_cast<Int>(value * base + digit);
-        }
-    }
+    private:
+        Int _maxDivBase;
+        Int _maxModBase;
+    };
 
-    if constexpr (signed_integral<Int>) {
-        if (positive) {
-            if (value == numeric_limits<Int>::min()) {
-                return overflowError(pos, etl::false_type{});
-            }
-            value *= Int(-1);
+    struct signed_overflow_checker {
+        explicit constexpr signed_overflow_checker(Int base) noexcept
+            : _minDivBase{static_cast<Int>(numeric_limits<Int>::min() / base)}
+            , _minModBase{abs(static_cast<Int>(numeric_limits<Int>::min() % base))}
+        {
         }
-    }
 
-    auto const end = etl::next(str.data(), static_cast<etl::ptrdiff_t>(pos));
-    return {.end = end, .error = to_integer_error::none, .value = value};
-}
+        [[nodiscard]] constexpr auto operator()(Int value, Int digit) const noexcept -> bool
+        {
+            return value < _minDivBase or (value == _minDivBase and digit > _minModBase);
+        }
+
+    private:
+        Int _minDivBase;
+        Int _minModBase;
+    };
+
+    template <bool Check>
+    using overflow_checker = conditional_t<
+        Check,
+        conditional_t<signed_integral<Int>, signed_overflow_checker, unsigned_overflow_checker>,
+        nop_overflow_checker
+    >;
+};
+
+template <integral Int, to_integer_options Options = to_integer_options{}>
+inline constexpr auto to_integer = to_integer_t<Int, Options>{};
 
 } // namespace etl::strings
 

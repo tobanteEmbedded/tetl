@@ -18,14 +18,14 @@ jobs:
     strategy:
       matrix:
         config: [
-            { image: "macos-13", cxx: 23, arch: "x64", werror: "OFF" }, # -Wpre-c++2b-compat causes issues
-            { image: "macos-15", cxx: 23, arch: "ARM64", werror: "OFF" }, # -Wpre-c++2b-compat causes issues
+            { image: "macos-15-intel", cxx: 23, arch: "x64", werror: "OFF" }, # -Wpre-c++2b-compat causes issues
+            { image: "macos-26", cxx: 23, arch: "ARM64", werror: "OFF" }, # -Wpre-c++2b-compat causes issues
           ]
       fail-fast: false
     name: Xcode ${{ matrix.config.arch }} (C++${{ matrix.config.cxx }})
     steps:
       - name: Check out code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: CMake configure
         run: >
@@ -34,6 +34,7 @@ jobs:
           -G "Ninja Multi-Config"
           -D CMAKE_CXX_STANDARD=${{ matrix.config.cxx }}
           -D CMAKE_COMPILE_WARNING_AS_ERROR=${{ matrix.config.werror }}
+          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: CMake build -- Debug
         run: cmake --build build --config Debug

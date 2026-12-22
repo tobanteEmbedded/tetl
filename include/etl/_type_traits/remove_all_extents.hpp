@@ -18,16 +18,16 @@ struct remove_all_extents {
 
 template <typename T>
 struct remove_all_extents<T[]> {
-    using type = typename remove_all_extents<T>::type;
+    using type = remove_all_extents<T>::type;
 };
 
 template <typename T, size_t N>
 struct remove_all_extents<T[N]> {
-    using type = typename remove_all_extents<T>::type;
+    using type = remove_all_extents<T>::type;
 };
 
 template <typename T>
-using remove_all_extents_t = typename remove_all_extents<T>::type;
+using remove_all_extents_t = remove_all_extents<T>::type;
 
 } // namespace etl
 

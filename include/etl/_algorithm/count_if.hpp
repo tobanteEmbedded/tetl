@@ -20,8 +20,8 @@ namespace etl {
 ///
 /// \ingroup algorithm
 template <typename InputIt, typename Predicate>
-[[nodiscard]] constexpr auto count_if(InputIt first, InputIt last, Predicate p) ->
-    typename iterator_traits<InputIt>::difference_type
+[[nodiscard]] constexpr auto count_if(InputIt first, InputIt last, Predicate p)
+    -> iterator_traits<InputIt>::difference_type
 {
     auto result = typename etl::iterator_traits<InputIt>::difference_type{0};
     for (; first != last; ++first) {
