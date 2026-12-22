@@ -42,6 +42,9 @@ jobs:
       - name: Update APT
         run: sudo apt update -y
 
+      - name: Install mold linker
+        run: sudo apt install -y mold
+
       - name: Install GCC
         if: contains(matrix.compiler.cc, 'gcc')
         uses: egor-tensin/setup-gcc@v2
@@ -51,10 +54,10 @@ jobs:
 
       - name: Install Clang
         if: contains(matrix.compiler.cc, 'clang')
-        run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh ${{ matrix.compiler.version }} all
+        uses: egor-tensin/setup-clang@v2
+        with:
+          version: ${{ matrix.compiler.version }}
+          platform: x64
 
       - name: CMake configure
         run: >
@@ -62,11 +65,10 @@ jobs:
           -S .
           -B build
           -G "Ninja Multi-Config"
+          -D CMAKE_LINKER_TYPE="MOLD"
           -D CMAKE_C_COMPILER=${{ matrix.compiler.cc }}
           -D CMAKE_CXX_COMPILER=${{ matrix.compiler.cxx }}
           -D CMAKE_CXX_STANDARD=${{ matrix.cxx_std }}
-          -D CMAKE_CXX_FLAGS="-g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined"
-          -D CMAKE_EXE_LINKER_FLAGS="-g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined"
           -D CMAKE_COMPILE_WARNING_AS_ERROR=ON
           -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
           -D TETL_BUILD_CONTRACT_CHECKS_SAFE=ON
