@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: BSL-1.0
 # SPDX-FileCopyrightText: Copyright (C) 2022 Tobias Hienzsch
-
 name: Coverage
 
 on:
@@ -16,49 +15,36 @@ concurrency:
 jobs:
   build:
     name: Coverage C++${{ matrix.cxx }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
-        cxx: [23]
+        cxx: [23, 26]
       fail-fast: false
     steps:
       - name: Check out code
         uses: actions/checkout@v7
 
-      - name: Install dependencies
+      - name: Update APT
+        run: sudo apt update -y
+
+      - name: Install grcov
+        run: sudo apt install -y grcov
+
+      - name: Install LLVM
         run: |
-          sudo apt update -y
-          sudo apt install -y gcovr
+          wget https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 23 all
 
-      - name: CMake configure
-        run: >
-          cmake -S .
-          -B build
-          -G Ninja
-          -D CMAKE_CXX_STANDARD="${{ matrix.cxx }}"
-          -D CMAKE_BUILD_TYPE=Debug
-          -D CMAKE_CXX_FLAGS="--coverage"
-          -D CMAKE_EXE_LINKER_FLAGS="--coverage"
-          -D CMAKE_CXX_SCAN_FOR_MODULES=OFF
-          -D TETL_BUILD_CONTRACT_CHECKS=OFF
-
-      - name: CMake build
-        run: cmake --build build
-
-      - name: CTest
-        run: ctest --test-dir build -C Debug --output-on-failure
-
-      - name: Coverage Report
-        run: >
-          gcovr --xml-pretty
-          --exclude-unreachable-branches
-          -s build
-          -o build/coverage.xml
-          -r include
-          -j $(nproc)
+      - name: Coverage build
+        env:
+          BUILD_DIR: build
+          CXXSTD: ${{ matrix.cxx }}
+          LLVM_VERSION: 23
+        run: ./scripts/llvm-coverage.sh
 
       - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./build/coverage.xml
+          files: ./build/report/lcov
           fail_ci_if_error: true

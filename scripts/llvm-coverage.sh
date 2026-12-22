@@ -3,8 +3,9 @@
 # SPDX-FileCopyrightText: Copyright (C) 2026 Tobias Hienzsch
 set -euxo pipefail
 
-LLVM_VERSION=23
-BUILD_DIR=cmake-build-coverage-clang
+LLVM_VERSION="${LLVM_VERSION:-23}"
+CXXSTD="${CXXSTD:-26}"
+BUILD_DIR="${BUILD_DIR:-cmake-build-coverage-clang}"
 rm -rf "$BUILD_DIR"
 
 export CC="clang-$LLVM_VERSION"
@@ -14,7 +15,7 @@ export CMAKE_BUILD_TYPE="Debug"
 export CMAKE_GENERATOR="Ninja"
 export LLVM_PROFILE_FILE="$PWD/$BUILD_DIR/raw/%p-%m.profraw"
 
-cmake -S . -B "$BUILD_DIR" -D CMAKE_LINKER_TYPE=MOLD -D TETL_BUILD_CONTRACT_CHECKS_SAFE=ON -D TETL_BUILD_CXX_MODULES=OFF
+cmake -S . -B "$BUILD_DIR" -D CMAKE_CXX_STANDARD="$CXXSTD" -D TETL_BUILD_CONTRACT_CHECKS_SAFE=ON -D TETL_BUILD_CXX_MODULES=OFF
 cmake --build "$BUILD_DIR" --target all
 ctest --test-dir "$BUILD_DIR" --output-on-failure
 
