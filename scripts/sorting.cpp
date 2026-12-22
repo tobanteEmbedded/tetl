@@ -14,22 +14,21 @@
 
 #include <algorithm>
 #include <cstdint>
-#include <iostream>
-#include <iterator>
 #include <print>
 #include <random>
-#include <utility>
+#include <string_view>
 #include <vector>
 
+namespace {
 struct SortCounters {
-    inline static uint64_t comps  = 0;
-    inline static uint64_t swaps  = 0; // times your swap(T&,T&) was used
-    inline static uint64_t copies = 0; // copy-ctor or copy-assign
-    inline static uint64_t moves  = 0; // move-ctor or move-assign
+    inline static uint64_t compare = 0;
+    inline static uint64_t swap    = 0; // times your swap(T&,T&) was used
+    inline static uint64_t copy    = 0; // copy-ctor or copy-assign
+    inline static uint64_t move    = 0; // move-ctor or move-assign
 
     static void reset()
     {
-        comps = swaps = copies = moves = 0;
+        compare = swap = copy = move = 0;
     }
 };
 
@@ -50,30 +49,30 @@ struct Instrumented {
     Instrumented(Instrumented const& o)
         : v(o.v)
     {
-        ++SortCounters::copies;
+        ++SortCounters::copy;
     }
     Instrumented(Instrumented&& o) noexcept(etl::is_nothrow_move_constructible_v<T>)
         : v(etl::move(o.v))
     {
-        ++SortCounters::moves;
+        ++SortCounters::move;
     }
 
     auto operator=(Instrumented const& o) -> Instrumented&
     {
         v = o.v;
-        ++SortCounters::copies;
+        ++SortCounters::copy;
         return *this;
     }
     auto operator=(Instrumented&& o) noexcept(etl::is_nothrow_move_assignable_v<T>) -> Instrumented&
     {
         v = etl::move(o.v);
-        ++SortCounters::moves;
+        ++SortCounters::move;
         return *this;
     }
 
     friend auto operator<(Instrumented const& lhs, Instrumented const& rhs) -> bool
     {
-        ++SortCounters::comps;
+        ++SortCounters::compare;
         return lhs.v < rhs.v;
     }
 
@@ -81,55 +80,76 @@ struct Instrumented {
     {
         using etl::swap;
         swap(lhs.v, rhs.v);
-        ++SortCounters::swaps;
+        ++SortCounters::swap;
     }
 };
 
 // handy lower bound log2(n!) to compare with comparison sorts’ theoretical minimum
-inline double log2_factorial(size_t n)
+auto log2_factorial(size_t n) -> double
 {
     double s = 0.0;
     for (size_t i = 2; i <= n; ++i) {
-        s += std::log2((double)i);
+        s += std::log2(static_cast<double>(i));
     }
     return s;
 }
 
+struct Result {
+    std::string_view label;
+    std::size_t compares;
+    std::size_t swap;
+    std::size_t copy;
+    std::size_t move;
+};
+
 template <typename SortFn>
-void run_case(char const* label, SortFn sorter, size_t n)
+auto run_case(auto seed, char const* label, SortFn sorter, size_t n) -> Result
 {
-    std::vector<Instrumented<int>> a;
+    auto rng = std::mt19937(seed);
+    auto a   = std::vector<Instrumented<int>>{};
     a.reserve(n);
-    std::mt19937 rng(123456789);
     for (size_t i = 0; i < n; ++i) {
-        a.emplace_back(int(rng()));
-        // a.emplace_back(int(i));
+        a.emplace_back(static_cast<int>(rng()));
     }
 
     SortCounters::reset();
     auto aview = etl::span<Instrumented<int>>{a.data(), a.size()};
     sorter(aview.begin(), aview.end()); // call your sorter or std::sort
 
-    double const lb    = log2_factorial(n);        // ~ n log2 n - 1.44 n
-    double const nlogn = n * std::log2((double)n); // rough model
-
-    std::println(
-        "{:20}|{:^10}|{:^15}|{:^15.3f}|{:^15.3f}|{:^15.3f}|{:^10}|{:^10}|{:^10}",
-        label,
-        n,
-        SortCounters::comps,
-        SortCounters::comps / static_cast<double>(n * n),
-        SortCounters::comps / std::max(1.0, nlogn),
-        SortCounters::comps / std::max(1.0, lb),
-        SortCounters::swaps,
-        SortCounters::copies,
-        SortCounters::moves
-    );
+    return {
+        .label    = label,
+        .compares = SortCounters::compare,
+        .swap     = SortCounters::swap,
+        .copy     = SortCounters::copy,
+        .move     = SortCounters::move,
+    };
 }
 
-int main()
+} // namespace
+
+auto main() -> int
 {
-    for (size_t n : {1u << 2, 1u << 4, 1u << 8, 1u << 12, 1u << 14}) {
+    for (auto const n : {1zu << 2zu, 1zu << 4zu, 1zu << 8zu, 1zu << 12zu, 1zu << 14zu}) {
+        auto const seed = std::random_device{}();
+
+        auto results = std::vector<Result>{};
+        results.push_back(run_case(seed, "std::sort", [](auto f, auto l) { std::sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::sort", [](auto f, auto l) { etl::sort(f, l); }, n));
+
+        results.push_back(run_case(seed, "std::stable_sort", [](auto f, auto l) { std::stable_sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::stable_sort", [](auto f, auto l) { etl::stable_sort(f, l); }, n));
+
+        results.push_back(run_case(seed, "etl::merge_sort", [](auto f, auto l) { etl::merge_sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::quick_sort", [](auto f, auto l) { etl::quick_sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::insertion_sort", [](auto f, auto l) { etl::insertion_sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::bubble_sort", [](auto f, auto l) { etl::bubble_sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::exchange_sort", [](auto f, auto l) { etl::exchange_sort(f, l); }, n));
+        results.push_back(run_case(seed, "etl::gnome_sort", [](auto f, auto l) { etl::gnome_sort(f, l); }, n));
+
+        // run_case(seed, "std::nth_element", [](auto f, auto l) { std::nth_element(f, etl::midpoint(f, l), l); }, n);
+        // run_case(seed, "etl::nth_element", [](auto f, auto l) { etl::nth_element(f, etl::midpoint(f, l), l); }, n);
+
+        std::ranges::sort(results, std::less(), &Result::compares);
         std::println(
             "{:^20}|{:^10}|{:^15}|{:^15}|{:^15}|{:^15}|{:^10}|{:^10}|{:^10}",
             "Algorithm",
@@ -143,21 +163,24 @@ int main()
             "Move"
         );
 
-        run_case("std::sort", [](auto f, auto l) { std::sort(f, l); }, n);
-        run_case("etl::sort", [](auto f, auto l) { etl::sort(f, l); }, n);
+        for (auto const& result : results) {
+            double const lb    = log2_factorial(n);                     // ~ n log2 n - 1.44 n
+            double const nlogn = static_cast<double>(n) * std::log2(n); // rough model
 
-        run_case("std::stable_sort", [](auto f, auto l) { std::stable_sort(f, l); }, n);
-        run_case("etl::stable_sort", [](auto f, auto l) { etl::stable_sort(f, l); }, n);
+            std::println(
+                "{:20}|{:^10}|{:^15}|{:^15.3f}|{:^15.3f}|{:^15.3f}|{:^10}|{:^10}|{:^10}",
+                result.label,
+                n,
+                result.compares,
+                static_cast<double>(result.compares) / static_cast<double>(n * n),
+                static_cast<double>(result.compares) / std::max(1.0, nlogn),
+                static_cast<double>(result.compares) / std::max(1.0, lb),
+                result.swap,
+                result.copy,
+                result.move
+            );
+        }
 
-        run_case("etl::merge_sort", [](auto f, auto l) { etl::merge_sort(f, l); }, n);
-        run_case("etl::quick_sort", [](auto f, auto l) { etl::quick_sort(f, l); }, n);
-        run_case("etl::insertion_sort", [](auto f, auto l) { etl::insertion_sort(f, l); }, n);
-        run_case("etl::bubble_sort", [](auto f, auto l) { etl::bubble_sort(f, l); }, n);
-        run_case("etl::exchange_sort", [](auto f, auto l) { etl::exchange_sort(f, l); }, n);
-        run_case("etl::gnome_sort", [](auto f, auto l) { etl::gnome_sort(f, l); }, n);
-
-        run_case("std::nth_element", [](auto f, auto l) { std::nth_element(f, etl::midpoint(f, l), l); }, n);
-        run_case("etl::nth_element", [](auto f, auto l) { etl::nth_element(f, etl::midpoint(f, l), l); }, n);
-        std::puts("");
+        std::println("");
     }
 }
